@@ -1,0 +1,10 @@
+id: strategy
+name: Strategy
+category: building-block
+summary: Interchangeable algorithms behind one interface.
+use_when: Behaviour varies by tenant, country, product type.
+avoid_when: One fixed behaviour.
+applies_to_styles:
+- any
+owner_agent: domain-modeler
+reference: references/building-blocks.md

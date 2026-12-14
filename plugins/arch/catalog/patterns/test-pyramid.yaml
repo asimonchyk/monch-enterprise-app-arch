@@ -1,0 +1,10 @@
+id: test-pyramid
+name: Test Pyramid
+category: testing
+summary: Many fast unit tests, fewer integration tests, few end-to-end tests.
+use_when: Always.
+avoid_when: Never invert it.
+applies_to_styles:
+- any
+owner_agent: test-engineer
+reference: references/testing.md

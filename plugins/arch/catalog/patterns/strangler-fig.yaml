@@ -1,0 +1,16 @@
+id: strangler-fig
+name: Strangler Fig
+category: api
+summary: Gradually replace a legacy system by routing features one by one to new code.
+use_when: Legacy modernization without a big-bang rewrite.
+avoid_when: Greenfield.
+requires:
+- anti-corruption-layer
+complements:
+- api-gateway
+- cdc
+- contract-testing
+applies_to_styles:
+- any
+owner_agent: solution-architect
+reference: references/api-edge.md

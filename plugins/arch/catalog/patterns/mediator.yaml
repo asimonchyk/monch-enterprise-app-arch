@@ -1,0 +1,14 @@
+id: mediator
+name: Mediator / Command Bus
+category: application
+summary: Requests (commands, queries) are dispatched to handlers through one in-process bus.
+use_when: Many use cases need shared cross-cutting behaviour (logging, validation, transactions).
+avoid_when: Small apps; indirection without benefit.
+complements:
+- cqrs
+- use-case
+- decorator
+applies_to_styles:
+- any
+owner_agent: solution-architect
+reference: references/application.md

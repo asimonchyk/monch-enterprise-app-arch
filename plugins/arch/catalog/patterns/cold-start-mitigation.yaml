@@ -1,0 +1,15 @@
+id: cold-start-mitigation
+name: Cold-Start Mitigation
+category: resilience
+summary: Keeps latency-critical functions warm or fast to start (provisioned concurrency, min instances, small packages,
+  SnapStart).
+use_when: Latency-sensitive synchronous serverless endpoints.
+avoid_when: Async or batch functions.
+requires:
+- serverless
+applies_to_styles:
+- any
+owner_agent: sre
+detect:
+- (?i)provisioned.?concurrency|min.?instances|minScale|snapstart|ProvisionedConcurrency
+reference: references/cloud-native.md

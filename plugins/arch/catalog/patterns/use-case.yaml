@@ -1,0 +1,13 @@
+id: use-case
+name: Use Case / Interactor
+category: application
+summary: One class per application operation (PlaceOrder) with explicit input and output.
+use_when: Clean architecture, many operations, need for clear transaction boundaries.
+avoid_when: Tiny apps.
+complements:
+- mediator
+- clean-architecture
+applies_to_styles:
+- any
+owner_agent: solution-architect
+reference: references/application.md

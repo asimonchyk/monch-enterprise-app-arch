@@ -1,0 +1,17 @@
+id: event-sourcing
+name: Event Sourcing
+category: data
+summary: State is stored as an append-only sequence of events and rebuilt by replay.
+use_when: Full audit history is a business requirement, or temporal queries matter.
+avoid_when: Most systems; it raises complexity, migration and GDPR erasure cost.
+requires:
+- cqrs
+- domain-events
+complements:
+- snapshotting
+- read-model
+- audit-log
+applies_to_styles:
+- any
+owner_agent: integration-engineer
+reference: references/data-consistency.md

@@ -1,0 +1,14 @@
+id: row-level-security
+name: Row-Level Security
+category: security
+summary: The database enforces tenant or ownership filters on every row.
+use_when: Pool multi-tenancy on Postgres/SQL Server.
+avoid_when: Silo model.
+requires:
+- tenant-context
+applies_to_styles:
+- any
+owner_agent: security-engineer
+detect:
+- (?i)row level security|ENABLE ROW LEVEL SECURITY|\bRLS\b
+reference: references/security-tenancy.md

@@ -1,0 +1,12 @@
+id: queue-load-leveling
+name: Queue-Based Load Leveling
+category: resilience
+summary: A queue between producer and consumer absorbs bursts.
+use_when: Bursty workloads against limited capacity.
+avoid_when: Low-latency synchronous needs.
+complements:
+- competing-consumers
+applies_to_styles:
+- any
+owner_agent: sre
+reference: references/resilience.md

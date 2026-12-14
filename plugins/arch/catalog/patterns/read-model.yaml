@@ -1,0 +1,13 @@
+id: read-model
+name: Read Model / Materialized View
+category: data
+summary: Precomputed, query-shaped projections updated from events or CDC.
+use_when: Expensive joins, cross-context queries, dashboards.
+avoid_when: When eventual consistency is unacceptable for that screen.
+complements:
+- cqrs
+- cdc
+applies_to_styles:
+- any
+owner_agent: integration-engineer
+reference: references/data-consistency.md

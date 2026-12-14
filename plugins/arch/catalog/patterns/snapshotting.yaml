@@ -1,0 +1,12 @@
+id: snapshotting
+name: Snapshotting
+category: data
+summary: Periodic snapshots speed up rebuilding event-sourced aggregates.
+use_when: Long event streams.
+avoid_when: Short streams.
+requires:
+- event-sourcing
+applies_to_styles:
+- any
+owner_agent: integration-engineer
+reference: references/data-consistency.md

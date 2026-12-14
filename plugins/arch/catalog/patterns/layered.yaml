@@ -1,0 +1,19 @@
+id: layered
+name: Layered (N-tier)
+category: style
+summary: Presentation, application, domain and data layers; each depends only on the layer below.
+use_when: Small team, CRUD-heavy domain, short-lived or internal app.
+avoid_when: Complex business rules or several teams; logic leaks into services and controllers.
+complements:
+- service-layer
+- repository
+- dto
+conflicts:
+- microservices
+applies_to_styles:
+- any
+owner_agent: solution-architect
+verification:
+- Controllers never call repositories directly
+- No upward dependencies between layers
+reference: references/styles.md

@@ -1,0 +1,10 @@
+id: scatter-gather
+name: Scatter-Gather
+category: integration
+summary: Broadcasts a request and aggregates the replies.
+use_when: Quotes or lookups from several providers.
+avoid_when: When one provider is enough.
+applies_to_styles:
+- any
+owner_agent: integration-engineer
+reference: references/integration.md

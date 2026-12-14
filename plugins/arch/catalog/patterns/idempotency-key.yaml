@@ -1,0 +1,15 @@
+id: idempotency-key
+name: Idempotency Key
+category: api
+summary: Clients send a unique key so retried requests are executed once.
+use_when: Payments, orders and any non-idempotent POST that clients may retry.
+avoid_when: Naturally idempotent operations (PUT, GET).
+complements:
+- retry
+- idempotent-consumer
+applies_to_styles:
+- any
+owner_agent: api-designer
+detect:
+- (?i)idempotency[-_ ]?key
+reference: references/api-edge.md

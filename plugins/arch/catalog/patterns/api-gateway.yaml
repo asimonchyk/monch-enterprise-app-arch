@@ -1,0 +1,14 @@
+id: api-gateway
+name: API Gateway
+category: api
+summary: Single entry point that routes, authenticates, rate-limits and aggregates requests to backends.
+use_when: Several backend services or a migration with routing needs.
+avoid_when: A single monolith with one client.
+complements:
+- bff
+- rate-limiter
+- oauth2-oidc
+applies_to_styles:
+- any
+owner_agent: api-designer
+reference: references/api-edge.md

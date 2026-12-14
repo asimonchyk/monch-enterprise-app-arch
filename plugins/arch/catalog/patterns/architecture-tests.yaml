@@ -1,0 +1,15 @@
+id: architecture-tests
+name: Architecture Tests
+category: testing
+summary: Automated tests enforce layer and module rules (ArchUnit, NetArchTest, dependency-cruiser, import-linter).
+use_when: Any codebase with declared architecture rules.
+avoid_when: Never avoid once rules exist.
+complements:
+- hexagonal
+- modular-monolith
+applies_to_styles:
+- any
+owner_agent: test-engineer
+detect:
+- (?i)archunit|netarchtest|dependency-cruiser|import-linter|archtest|konsist
+reference: references/testing.md

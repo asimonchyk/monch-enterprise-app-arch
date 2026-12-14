@@ -1,0 +1,14 @@
+id: rate-limiter
+name: Rate Limiter
+category: resilience
+summary: Limits request rates per client, tenant or dependency.
+use_when: Public APIs, multi-tenant systems, fragile downstreams.
+avoid_when: Internal low-volume calls.
+complements:
+- api-gateway
+applies_to_styles:
+- any
+owner_agent: sre
+detect:
+- (?i)rate.?limit
+reference: references/resilience.md

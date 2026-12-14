@@ -1,0 +1,14 @@
+id: bounded-context
+name: Bounded Context
+category: ddd
+summary: An explicit boundary inside which a domain model and its language are consistent.
+use_when: Always, once a system has more than one business capability.
+avoid_when: Never skip; even a monolith benefits from named contexts.
+complements:
+- context-map
+- ubiquitous-language
+- module-facade
+applies_to_styles:
+- any
+owner_agent: domain-modeler
+reference: references/ddd.md

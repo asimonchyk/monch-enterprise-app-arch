@@ -1,0 +1,211 @@
+{
+  "A": {
+    "name": "Starter CRUD",
+    "style": "layered",
+    "patterns": [
+      "layered",
+      "service-layer",
+      "repository",
+      "dto",
+      "oauth2-oidc",
+      "rbac",
+      "structured-logging",
+      "health-check",
+      "twelve-factor",
+      "expand-contract",
+      "test-pyramid"
+    ],
+    "fits": "One small team, simple domain, internal or short-lived application.",
+    "grow_to": [
+      "B"
+    ],
+    "drivers_hint": {
+      "teams": "1",
+      "domain_complexity": "low"
+    }
+  },
+  "B": {
+    "name": "Modular monolith + DDD",
+    "style": "modular-monolith",
+    "default": true,
+    "patterns": [
+      "modular-monolith",
+      "hexagonal",
+      "bounded-context",
+      "context-map",
+      "module-facade",
+      "aggregate",
+      "value-object",
+      "domain-events",
+      "repository",
+      "unit-of-work",
+      "transactional-outbox",
+      "idempotent-consumer",
+      "mediator",
+      "oauth2-oidc",
+      "rbac",
+      "structured-logging",
+      "correlation-id",
+      "health-check",
+      "architecture-tests",
+      "testcontainers",
+      "expand-contract",
+      "twelve-factor"
+    ],
+    "fits": "Most new enterprise applications: 1-4 teams, real business rules, one deployable.",
+    "grow_to": [
+      "C",
+      "D",
+      "E"
+    ],
+    "drivers_hint": {
+      "teams": "1-4",
+      "domain_complexity": "medium-high"
+    }
+  },
+  "C": {
+    "name": "Event-driven microservices",
+    "style": "microservices",
+    "patterns": [
+      "microservices",
+      "event-driven",
+      "hexagonal",
+      "bounded-context",
+      "database-per-service",
+      "transactional-outbox",
+      "idempotent-consumer",
+      "saga",
+      "publish-subscribe",
+      "dead-letter-channel",
+      "api-gateway",
+      "timeout",
+      "retry",
+      "circuit-breaker",
+      "health-check",
+      "correlation-id",
+      "distributed-tracing",
+      "metrics-red",
+      "contract-testing",
+      "api-versioning",
+      "canary-release",
+      "infrastructure-as-code",
+      "service-discovery",
+      "least-privilege-iam",
+      "secrets-management"
+    ],
+    "fits": "4+ teams that need independent deploys, or contexts with very different scaling needs, plus platform maturity. Runs on Kubernetes (EKS/GKE) or managed containers (ECS/Fargate, Cloud Run).",
+    "grow_to": [],
+    "drivers_hint": {
+      "teams": "4+",
+      "deploy_independence": "true"
+    }
+  },
+  "D": {
+    "name": "Audit-critical (CQRS + Event Sourcing)",
+    "style": "modular-monolith",
+    "patterns": [
+      "modular-monolith",
+      "hexagonal",
+      "bounded-context",
+      "aggregate",
+      "domain-events",
+      "cqrs",
+      "event-sourcing",
+      "snapshotting",
+      "read-model",
+      "audit-log",
+      "optimistic-locking",
+      "architecture-tests"
+    ],
+    "fits": "Finance, compliance, ledgers: full history and temporal queries are business requirements. Apply to the contexts that need it, not the whole system.",
+    "grow_to": [
+      "C"
+    ],
+    "drivers_hint": {
+      "compliance": "audit-history"
+    }
+  },
+  "E": {
+    "name": "Multi-tenant SaaS",
+    "style": "modular-monolith",
+    "extends": "B",
+    "patterns": [
+      "multi-tenancy",
+      "tenant-context",
+      "row-level-security",
+      "abac",
+      "rate-limiter",
+      "feature-flags",
+      "audit-log"
+    ],
+    "fits": "SaaS products serving many customers from shared infrastructure. Combine with B (or C when it grows).",
+    "grow_to": [
+      "C"
+    ],
+    "drivers_hint": {
+      "tenancy": "multi"
+    }
+  },
+  "F": {
+    "name": "Legacy modernization",
+    "style": "modular-monolith",
+    "patterns": [
+      "strangler-fig",
+      "anti-corruption-layer",
+      "api-gateway",
+      "cdc",
+      "read-model",
+      "contract-testing",
+      "feature-flags",
+      "architecture-tests"
+    ],
+    "fits": "Replacing a legacy system step by step without a big-bang rewrite. Combine with B or C for the new side.",
+    "grow_to": [
+      "B",
+      "C"
+    ],
+    "drivers_hint": {
+      "legacy": "true"
+    }
+  },
+  "S": {
+    "name": "Serverless event-driven (AWS / GCP)",
+    "style": "serverless",
+    "patterns": [
+      "serverless",
+      "event-driven",
+      "hexagonal",
+      "bounded-context",
+      "function-per-use-case",
+      "publish-subscribe",
+      "idempotent-consumer",
+      "dead-letter-channel",
+      "transactional-outbox",
+      "workflow-orchestration",
+      "saga",
+      "storage-first-api",
+      "async-request-reply",
+      "claim-check",
+      "valet-key",
+      "api-gateway",
+      "least-privilege-iam",
+      "secrets-management",
+      "correlation-id",
+      "structured-logging",
+      "distributed-tracing",
+      "cold-start-mitigation",
+      "infrastructure-as-code",
+      "contract-testing",
+      "timeout",
+      "retry"
+    ],
+    "fits": "Spiky or event-triggered workloads, small ops capacity, pay-per-use economics. Group functions by bounded context; one deployable unit (stack/service) per context.",
+    "grow_to": [
+      "C"
+    ],
+    "drivers_hint": {
+      "load_profile": "spiky",
+      "ops_capacity": "low"
+    }
+  }
+}

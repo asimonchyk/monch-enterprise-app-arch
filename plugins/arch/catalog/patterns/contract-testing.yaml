@@ -1,0 +1,14 @@
+id: contract-testing
+name: Contract Testing
+category: testing
+summary: Consumer-driven contracts verify APIs and events between independently deployed parts.
+use_when: Microservices, external APIs, legacy migration.
+avoid_when: Single deployable.
+complements:
+- api-versioning
+applies_to_styles:
+- any
+owner_agent: test-engineer
+detect:
+- (?i)\bpact\b|spring-cloud-contract
+reference: references/testing.md

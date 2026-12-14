@@ -1,0 +1,15 @@
+id: canary-release
+name: Canary / Blue-Green Release
+category: delivery
+summary: New versions get a small share of traffic or run side by side before full switch.
+use_when: Production services with real users.
+avoid_when: Batch jobs.
+requires:
+- health-check
+complements:
+- feature-flags
+- slo
+applies_to_styles:
+- any
+owner_agent: sre
+reference: references/delivery.md

@@ -1,0 +1,2323 @@
+{
+ "patterns": {
+  "abac": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Simple role checks.",
+   "category": "security",
+   "complements": [
+    "rbac"
+   ],
+   "conflicts": [],
+   "detect": [
+    "(?i)\\bopa\\b|cedar|casbin|policy"
+   ],
+   "id": "abac",
+   "name": "Attribute-Based Access Control / Policy as Code",
+   "owner_agent": "security-engineer",
+   "reference": "references/security-tenancy.md",
+   "requires": [],
+   "summary": "Decisions use attributes of user, resource and context, often via OPA or Cedar.",
+   "use_when": "Fine-grained or tenant-specific rules.",
+   "verification": []
+  },
+  "active-record": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Rich domain models and hexagonal/clean architectures.",
+   "category": "application",
+   "complements": [],
+   "conflicts": [
+    "domain-model",
+    "hexagonal",
+    "clean-architecture",
+    "data-mapper"
+   ],
+   "detect": [],
+   "id": "active-record",
+   "name": "Active Record",
+   "owner_agent": "solution-architect",
+   "reference": "references/application.md",
+   "requires": [],
+   "summary": "An object wraps a DB row and carries its own persistence methods.",
+   "use_when": "Simple CRUD, admin tools, read-only catalogs.",
+   "verification": []
+  },
+  "adapter": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Calling code you own.",
+   "category": "building-block",
+   "complements": [],
+   "conflicts": [],
+   "detect": [],
+   "id": "adapter",
+   "name": "Adapter",
+   "owner_agent": "domain-modeler",
+   "reference": "references/building-blocks.md",
+   "requires": [],
+   "summary": "Wraps an external API to match the interface (port) you need.",
+   "use_when": "Implementing ports in hexagonal architecture.",
+   "verification": []
+  },
+  "aggregate": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Pure CRUD records without invariants.",
+   "category": "ddd",
+   "complements": [
+    "repository",
+    "domain-events",
+    "optimistic-locking"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "aggregate",
+   "name": "Aggregate",
+   "owner_agent": "domain-modeler",
+   "reference": "references/ddd.md",
+   "requires": [
+    "entity",
+    "value-object"
+   ],
+   "summary": "A cluster of entities and value objects changed as one consistency unit through its root.",
+   "use_when": "Business invariants span several objects.",
+   "verification": []
+  },
+  "anti-corruption-layer": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Both sides share one model on purpose (shared kernel).",
+   "category": "ddd",
+   "complements": [
+    "strangler-fig",
+    "adapter"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "anti-corruption-layer",
+   "name": "Anti-Corruption Layer",
+   "owner_agent": "domain-modeler",
+   "reference": "references/ddd.md",
+   "requires": [],
+   "summary": "A translation layer that keeps another model (legacy or external) from leaking into yours.",
+   "use_when": "Integrating a legacy system, a third-party API, or a context with a different model.",
+   "verification": []
+  },
+  "api-composition": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Large joins or high traffic; use a read model.",
+   "category": "data",
+   "complements": [
+    "bff",
+    "read-model"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "api-composition",
+   "name": "API Composition",
+   "owner_agent": "api-designer",
+   "reference": "references/data-consistency.md",
+   "requires": [],
+   "summary": "A composer queries several services and joins the results in memory.",
+   "use_when": "Simple cross-service queries.",
+   "verification": []
+  },
+  "api-gateway": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "A single monolith with one client.",
+   "category": "api",
+   "complements": [
+    "bff",
+    "rate-limiter",
+    "oauth2-oidc"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "api-gateway",
+   "name": "API Gateway",
+   "owner_agent": "api-designer",
+   "reference": "references/api-edge.md",
+   "requires": [],
+   "summary": "Single entry point that routes, authenticates, rate-limits and aggregates requests to backends.",
+   "use_when": "Several backend services or a migration with routing needs.",
+   "verification": []
+  },
+  "api-versioning": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Internal calls within one deployable.",
+   "category": "api",
+   "complements": [],
+   "conflicts": [],
+   "detect": [],
+   "id": "api-versioning",
+   "name": "API Versioning",
+   "owner_agent": "api-designer",
+   "reference": "references/api-edge.md",
+   "requires": [],
+   "summary": "Explicit versions and deprecation policy for public APIs and events.",
+   "use_when": "Any API with external consumers.",
+   "verification": []
+  },
+  "architecture-tests": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Never avoid once rules exist.",
+   "category": "testing",
+   "complements": [
+    "hexagonal",
+    "modular-monolith"
+   ],
+   "conflicts": [],
+   "detect": [
+    "(?i)archunit|netarchtest|dependency-cruiser|import-linter|archtest|konsist"
+   ],
+   "id": "architecture-tests",
+   "name": "Architecture Tests",
+   "owner_agent": "test-engineer",
+   "reference": "references/testing.md",
+   "requires": [],
+   "summary": "Automated tests enforce layer and module rules (ArchUnit, NetArchTest, dependency-cruiser, import-linter).",
+   "use_when": "Any codebase with declared architecture rules.",
+   "verification": []
+  },
+  "async-request-reply": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Fast operations.",
+   "category": "integration",
+   "complements": [
+    "idempotency-key"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "async-request-reply",
+   "name": "Asynchronous Request-Reply",
+   "owner_agent": "integration-engineer",
+   "reference": "references/integration.md",
+   "requires": [],
+   "summary": "Long operations return 202 with a status URL or a callback.",
+   "use_when": "Operations that take longer than an HTTP timeout.",
+   "verification": []
+  },
+  "audit-log": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Never use application logs as the audit log.",
+   "category": "security",
+   "complements": [
+    "event-sourcing"
+   ],
+   "conflicts": [],
+   "detect": [
+    "(?i)audit"
+   ],
+   "id": "audit-log",
+   "name": "Audit Log",
+   "owner_agent": "security-engineer",
+   "reference": "references/security-tenancy.md",
+   "requires": [],
+   "summary": "Append-only record of who did what, when, to which resource.",
+   "use_when": "Compliance, finance, admin actions.",
+   "verification": []
+  },
+  "bff": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "One client type.",
+   "category": "api",
+   "complements": [
+    "api-gateway",
+    "api-composition"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "bff",
+   "name": "Backend for Frontend",
+   "owner_agent": "api-designer",
+   "reference": "references/api-edge.md",
+   "requires": [],
+   "summary": "A dedicated backend per client type (web, mobile, partner) that shapes APIs for it.",
+   "use_when": "Clients with very different needs.",
+   "verification": []
+  },
+  "bounded-context": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Never skip; even a monolith benefits from named contexts.",
+   "category": "ddd",
+   "complements": [
+    "context-map",
+    "ubiquitous-language",
+    "module-facade"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "bounded-context",
+   "name": "Bounded Context",
+   "owner_agent": "domain-modeler",
+   "reference": "references/ddd.md",
+   "requires": [],
+   "summary": "An explicit boundary inside which a domain model and its language are consistent.",
+   "use_when": "Always, once a system has more than one business capability.",
+   "verification": []
+  },
+  "bulkhead": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Single dependency.",
+   "category": "resilience",
+   "complements": [
+    "circuit-breaker"
+   ],
+   "conflicts": [],
+   "detect": [
+    "(?i)bulkhead"
+   ],
+   "id": "bulkhead",
+   "name": "Bulkhead",
+   "owner_agent": "sre",
+   "reference": "references/resilience.md",
+   "requires": [],
+   "summary": "Isolates resources (pools, threads) per dependency so one failure cannot exhaust all.",
+   "use_when": "Several dependencies share a pool.",
+   "verification": []
+  },
+  "cache-aside": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Strong consistency requirements.",
+   "category": "data",
+   "complements": [],
+   "conflicts": [],
+   "detect": [],
+   "id": "cache-aside",
+   "name": "Cache-Aside",
+   "owner_agent": "sre",
+   "reference": "references/data-consistency.md",
+   "requires": [],
+   "summary": "The application reads from cache, falls back to the store and populates the cache.",
+   "use_when": "Read-heavy, tolerant of slightly stale data.",
+   "verification": []
+  },
+  "canary-release": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Batch jobs.",
+   "category": "delivery",
+   "complements": [
+    "feature-flags",
+    "slo"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "canary-release",
+   "name": "Canary / Blue-Green Release",
+   "owner_agent": "sre",
+   "reference": "references/delivery.md",
+   "requires": [
+    "health-check"
+   ],
+   "summary": "New versions get a small share of traffic or run side by side before full switch.",
+   "use_when": "Production services with real users.",
+   "verification": []
+  },
+  "cdc": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "When you can publish domain events directly.",
+   "category": "data",
+   "complements": [
+    "transactional-outbox",
+    "read-model",
+    "strangler-fig"
+   ],
+   "conflicts": [],
+   "detect": [
+    "(?i)debezium"
+   ],
+   "id": "cdc",
+   "name": "Change Data Capture",
+   "owner_agent": "integration-engineer",
+   "reference": "references/data-consistency.md",
+   "requires": [],
+   "summary": "Database changes are streamed from the log (e.g. Debezium) to other systems.",
+   "use_when": "Legacy databases, outbox relay without polling, feeding read models.",
+   "verification": []
+  },
+  "chain-of-responsibility": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Single-step handling.",
+   "category": "building-block",
+   "complements": [],
+   "conflicts": [],
+   "detect": [],
+   "id": "chain-of-responsibility",
+   "name": "Chain of Responsibility / Pipeline",
+   "owner_agent": "domain-modeler",
+   "reference": "references/building-blocks.md",
+   "requires": [],
+   "summary": "A request passes through a chain of handlers (middleware).",
+   "use_when": "Validation, authorization, enrichment pipelines.",
+   "verification": []
+  },
+  "circuit-breaker": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "In-process calls.",
+   "category": "resilience",
+   "complements": [
+    "fallback",
+    "bulkhead"
+   ],
+   "conflicts": [],
+   "detect": [
+    "(?i)circuit.?breaker|resilience4j|polly|opossum|pybreaker"
+   ],
+   "id": "circuit-breaker",
+   "name": "Circuit Breaker",
+   "owner_agent": "sre",
+   "reference": "references/resilience.md",
+   "requires": [
+    "timeout"
+   ],
+   "summary": "Stops calling a failing dependency for a while and fails fast.",
+   "use_when": "Calls to remote dependencies that can fail or slow down.",
+   "verification": []
+  },
+  "claim-check": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Small messages.",
+   "category": "integration",
+   "complements": [],
+   "conflicts": [],
+   "detect": [],
+   "id": "claim-check",
+   "name": "Claim Check",
+   "owner_agent": "integration-engineer",
+   "reference": "references/integration.md",
+   "requires": [],
+   "summary": "Stores a large payload externally and sends only a reference.",
+   "use_when": "Payloads over broker limits (files, documents).",
+   "verification": []
+  },
+  "clean-architecture": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Small apps where the ceremony outweighs the benefit.",
+   "category": "style",
+   "complements": [
+    "hexagonal",
+    "use-case",
+    "mediator"
+   ],
+   "conflicts": [
+    "active-record"
+   ],
+   "detect": [],
+   "id": "clean-architecture",
+   "name": "Clean / Onion Architecture",
+   "owner_agent": "solution-architect",
+   "reference": "references/styles.md",
+   "requires": [],
+   "summary": "Concentric layers (entities, use cases, interface adapters, frameworks) with dependencies pointing inwards.",
+   "use_when": "Same as hexagonal, when you want explicit use-case classes.",
+   "verification": [
+    "Use cases depend only on entities and ports"
+   ]
+  },
+  "cold-start-mitigation": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Async or batch functions.",
+   "category": "resilience",
+   "complements": [],
+   "conflicts": [],
+   "detect": [
+    "(?i)provisioned.?concurrency|min.?instances|minScale|snapstart|ProvisionedConcurrency"
+   ],
+   "id": "cold-start-mitigation",
+   "name": "Cold-Start Mitigation",
+   "owner_agent": "sre",
+   "reference": "references/cloud-native.md",
+   "requires": [
+    "serverless"
+   ],
+   "summary": "Keeps latency-critical functions warm or fast to start (provisioned concurrency, min instances, small packages, SnapStart).",
+   "use_when": "Latency-sensitive synchronous serverless endpoints.",
+   "verification": []
+  },
+  "competing-consumers": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Strict ordering per key without partitioning.",
+   "category": "integration",
+   "complements": [],
+   "conflicts": [],
+   "detect": [],
+   "id": "competing-consumers",
+   "name": "Competing Consumers",
+   "owner_agent": "integration-engineer",
+   "reference": "references/integration.md",
+   "requires": [
+    "idempotent-consumer"
+   ],
+   "summary": "Several consumers read one queue to scale processing.",
+   "use_when": "Throughput needs to scale horizontally.",
+   "verification": []
+  },
+  "context-map": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Single-context systems.",
+   "category": "ddd",
+   "complements": [
+    "anti-corruption-layer"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "context-map",
+   "name": "Context Map",
+   "owner_agent": "domain-modeler",
+   "reference": "references/ddd.md",
+   "requires": [
+    "bounded-context"
+   ],
+   "summary": "Documents relationships between bounded contexts (customer/supplier, conformist, ACL, shared kernel, open host).",
+   "use_when": "Two or more contexts exist.",
+   "verification": []
+  },
+  "contract-testing": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Single deployable.",
+   "category": "testing",
+   "complements": [
+    "api-versioning"
+   ],
+   "conflicts": [],
+   "detect": [
+    "(?i)\\bpact\\b|spring-cloud-contract"
+   ],
+   "id": "contract-testing",
+   "name": "Contract Testing",
+   "owner_agent": "test-engineer",
+   "reference": "references/testing.md",
+   "requires": [],
+   "summary": "Consumer-driven contracts verify APIs and events between independently deployed parts.",
+   "use_when": "Microservices, external APIs, legacy migration.",
+   "verification": []
+  },
+  "correlation-id": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Never avoid.",
+   "category": "observability",
+   "complements": [
+    "distributed-tracing"
+   ],
+   "conflicts": [],
+   "detect": [
+    "(?i)correlation.?id|trace.?id|x-request-id"
+   ],
+   "id": "correlation-id",
+   "name": "Correlation ID",
+   "owner_agent": "sre",
+   "reference": "references/observability.md",
+   "requires": [],
+   "summary": "A request id is propagated through calls, messages and logs.",
+   "use_when": "Any system with more than one process or async step.",
+   "verification": []
+  },
+  "cqrs": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Simple CRUD; doubles the model.",
+   "category": "data",
+   "complements": [
+    "read-model",
+    "event-sourcing",
+    "mediator"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "cqrs",
+   "name": "CQRS",
+   "owner_agent": "integration-engineer",
+   "reference": "references/data-consistency.md",
+   "requires": [],
+   "summary": "Separate models (and often stores) for commands and queries.",
+   "use_when": "Reads and writes differ strongly in shape or scale; complex query screens.",
+   "verification": []
+  },
+  "cursor-pagination": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Small static lists.",
+   "category": "api",
+   "complements": [],
+   "conflicts": [],
+   "detect": [],
+   "id": "cursor-pagination",
+   "name": "Cursor Pagination",
+   "owner_agent": "api-designer",
+   "reference": "references/api-edge.md",
+   "requires": [],
+   "summary": "Pages through large collections with stable cursors instead of offsets.",
+   "use_when": "Large or frequently changing collections.",
+   "verification": []
+  },
+  "data-mapper": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Simple CRUD.",
+   "category": "application",
+   "complements": [
+    "repository"
+   ],
+   "conflicts": [
+    "active-record"
+   ],
+   "detect": [],
+   "id": "data-mapper",
+   "name": "Data Mapper",
+   "owner_agent": "solution-architect",
+   "reference": "references/application.md",
+   "requires": [],
+   "summary": "Moves data between objects and the database while keeping them independent.",
+   "use_when": "Persistence-ignorant domain models.",
+   "verification": []
+  },
+  "database-per-service": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Modular monolith (use schema-per-module instead).",
+   "category": "data",
+   "complements": [],
+   "conflicts": [
+    "shared-database"
+   ],
+   "detect": [],
+   "id": "database-per-service",
+   "name": "Database per Service",
+   "owner_agent": "integration-engineer",
+   "reference": "references/data-consistency.md",
+   "requires": [],
+   "summary": "Each service owns its schema; others access the data only through its API or events.",
+   "use_when": "Microservices.",
+   "verification": []
+  },
+  "dead-letter-channel": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Never avoid.",
+   "category": "integration",
+   "complements": [
+    "retry"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "dead-letter-channel",
+   "name": "Dead Letter Channel",
+   "owner_agent": "integration-engineer",
+   "reference": "references/integration.md",
+   "requires": [],
+   "summary": "Messages that repeatedly fail are moved aside for inspection and replay.",
+   "use_when": "Every consumer of a broker.",
+   "verification": []
+  },
+  "decorator": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Core business logic.",
+   "category": "building-block",
+   "complements": [],
+   "conflicts": [],
+   "detect": [],
+   "id": "decorator",
+   "name": "Decorator",
+   "owner_agent": "domain-modeler",
+   "reference": "references/building-blocks.md",
+   "requires": [],
+   "summary": "Adds behaviour (caching, logging, retry) around an object without changing it.",
+   "use_when": "Cross-cutting concerns.",
+   "verification": []
+  },
+  "distributed-tracing": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Single small process (still cheap to add).",
+   "category": "observability",
+   "complements": [
+    "metrics-red"
+   ],
+   "conflicts": [],
+   "detect": [
+    "(?i)opentelemetry|otel|jaeger|zipkin"
+   ],
+   "id": "distributed-tracing",
+   "name": "Distributed Tracing (OpenTelemetry)",
+   "owner_agent": "sre",
+   "reference": "references/observability.md",
+   "requires": [
+    "correlation-id"
+   ],
+   "summary": "Spans across services show where time goes and where errors start.",
+   "use_when": "Microservices and event-driven systems.",
+   "verification": []
+  },
+  "distributed-transaction": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Microservices and event-driven systems.",
+   "category": "data",
+   "complements": [],
+   "conflicts": [
+    "saga",
+    "transactional-outbox",
+    "event-driven"
+   ],
+   "detect": [],
+   "id": "distributed-transaction",
+   "name": "Distributed Transaction (2PC/XA)",
+   "owner_agent": "solution-architect",
+   "reference": "references/data-consistency.md",
+   "requires": [],
+   "summary": "A coordinator commits across several resources atomically.",
+   "use_when": "Rarely; legacy XA environments.",
+   "verification": []
+  },
+  "domain-events": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "No one reacts; do not add events speculatively.",
+   "category": "ddd",
+   "complements": [
+    "transactional-outbox",
+    "publish-subscribe",
+    "event-sourcing"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "domain-events",
+   "name": "Domain Events",
+   "owner_agent": "domain-modeler",
+   "reference": "references/ddd.md",
+   "requires": [],
+   "summary": "Facts raised by aggregates when something meaningful happened (OrderPlaced).",
+   "use_when": "Other parts of the system must react to state changes.",
+   "verification": []
+  },
+  "domain-model": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Simple CRUD; prefer transaction script or active record.",
+   "category": "ddd",
+   "complements": [
+    "aggregate",
+    "repository",
+    "hexagonal"
+   ],
+   "conflicts": [
+    "active-record",
+    "transaction-script"
+   ],
+   "detect": [],
+   "id": "domain-model",
+   "name": "Domain Model",
+   "owner_agent": "domain-modeler",
+   "reference": "references/ddd.md",
+   "requires": [],
+   "summary": "Rich objects that combine data and behaviour and enforce business rules.",
+   "use_when": "Complex, changing business rules.",
+   "verification": []
+  },
+  "domain-service": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Logic that belongs on an entity.",
+   "category": "ddd",
+   "complements": [
+    "aggregate"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "domain-service",
+   "name": "Domain Service",
+   "owner_agent": "domain-modeler",
+   "reference": "references/ddd.md",
+   "requires": [],
+   "summary": "Stateless domain logic that does not belong to a single aggregate.",
+   "use_when": "Logic spans several aggregates.",
+   "verification": []
+  },
+  "dto": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Inside the domain.",
+   "category": "application",
+   "complements": [],
+   "conflicts": [],
+   "detect": [],
+   "id": "dto",
+   "name": "Data Transfer Object",
+   "owner_agent": "solution-architect",
+   "reference": "references/application.md",
+   "requires": [],
+   "summary": "Plain objects that carry data across boundaries without behaviour.",
+   "use_when": "Public APIs and module boundaries.",
+   "verification": []
+  },
+  "entity": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Values compared by content.",
+   "category": "ddd",
+   "complements": [
+    "value-object"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "entity",
+   "name": "Entity",
+   "owner_agent": "domain-modeler",
+   "reference": "references/ddd.md",
+   "requires": [],
+   "summary": "An object with identity that persists over time.",
+   "use_when": "Objects tracked by identity.",
+   "verification": []
+  },
+  "event-driven": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Simple request/response flows that need immediate consistency.",
+   "category": "style",
+   "complements": [
+    "transactional-outbox",
+    "saga",
+    "cqrs",
+    "dead-letter-channel"
+   ],
+   "conflicts": [
+    "distributed-transaction"
+   ],
+   "detect": [],
+   "id": "event-driven",
+   "name": "Event-Driven Architecture",
+   "owner_agent": "integration-engineer",
+   "reference": "references/styles.md",
+   "requires": [
+    "publish-subscribe",
+    "idempotent-consumer"
+   ],
+   "summary": "Components react to published events instead of calling each other synchronously.",
+   "use_when": "Loose coupling, async workflows, many consumers of the same facts.",
+   "verification": [
+    "Every consumer is idempotent",
+    "Every event has a schema and version"
+   ]
+  },
+  "event-sourcing": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Most systems; it raises complexity, migration and GDPR erasure cost.",
+   "category": "data",
+   "complements": [
+    "snapshotting",
+    "read-model",
+    "audit-log"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "event-sourcing",
+   "name": "Event Sourcing",
+   "owner_agent": "integration-engineer",
+   "reference": "references/data-consistency.md",
+   "requires": [
+    "cqrs",
+    "domain-events"
+   ],
+   "summary": "State is stored as an append-only sequence of events and rebuilt by replay.",
+   "use_when": "Full audit history is a business requirement, or temporal queries matter.",
+   "verification": []
+  },
+  "expand-contract": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Offline maintenance windows.",
+   "category": "delivery",
+   "complements": [],
+   "conflicts": [],
+   "detect": [
+    "(?i)flyway|liquibase|alembic|migrations"
+   ],
+   "id": "expand-contract",
+   "name": "Expand / Contract Migrations",
+   "owner_agent": "sre",
+   "reference": "references/delivery.md",
+   "requires": [],
+   "summary": "Schema changes are split into backward-compatible steps.",
+   "use_when": "Zero-downtime deploys.",
+   "verification": []
+  },
+  "externalized-config": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Never avoid.",
+   "category": "delivery",
+   "complements": [],
+   "conflicts": [],
+   "detect": [],
+   "id": "externalized-config",
+   "name": "Externalized Configuration",
+   "owner_agent": "sre",
+   "reference": "references/delivery.md",
+   "requires": [],
+   "summary": "Configuration lives outside the build artifact, per environment.",
+   "use_when": "Always.",
+   "verification": []
+  },
+  "factory": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Simple constructors.",
+   "category": "building-block",
+   "complements": [],
+   "conflicts": [],
+   "detect": [],
+   "id": "factory",
+   "name": "Factory",
+   "owner_agent": "domain-modeler",
+   "reference": "references/building-blocks.md",
+   "requires": [],
+   "summary": "Encapsulates creation of complex objects or aggregates.",
+   "use_when": "Creation needs rules or several steps.",
+   "verification": []
+  },
+  "fallback": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Critical writes; fail loudly instead.",
+   "category": "resilience",
+   "complements": [
+    "circuit-breaker"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "fallback",
+   "name": "Fallback",
+   "owner_agent": "sre",
+   "reference": "references/resilience.md",
+   "requires": [],
+   "summary": "Returns a degraded but useful response when a dependency fails.",
+   "use_when": "Non-critical data (recommendations, avatars).",
+   "verification": []
+  },
+  "feature-flags": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Long-lived flags without cleanup.",
+   "category": "delivery",
+   "complements": [
+    "canary-release"
+   ],
+   "conflicts": [],
+   "detect": [
+    "(?i)feature.?flag|launchdarkly|unleash|flagsmith|openfeature"
+   ],
+   "id": "feature-flags",
+   "name": "Feature Flags",
+   "owner_agent": "sre",
+   "reference": "references/delivery.md",
+   "requires": [],
+   "summary": "Behaviour toggled at runtime for gradual rollout, experiments and kill switches.",
+   "use_when": "Trunk-based development, canary releases, per-tenant features.",
+   "verification": []
+  },
+  "function-per-use-case": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Chatty functions calling each other synchronously.",
+   "category": "application",
+   "complements": [
+    "hexagonal",
+    "workflow-orchestration",
+    "least-privilege-iam"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "function-per-use-case",
+   "name": "Function per Use Case",
+   "owner_agent": "solution-architect",
+   "reference": "references/cloud-native.md",
+   "requires": [
+    "serverless"
+   ],
+   "summary": "Each serverless function implements one use case or event handler; shared domain code lives in a library or layer, not in other functions.",
+   "use_when": "Serverless style.",
+   "verification": []
+  },
+  "health-check": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Never avoid.",
+   "category": "resilience",
+   "complements": [],
+   "conflicts": [],
+   "detect": [
+    "(?i)health|actuator|readiness|liveness"
+   ],
+   "id": "health-check",
+   "name": "Health Check Endpoints",
+   "owner_agent": "sre",
+   "reference": "references/resilience.md",
+   "requires": [],
+   "summary": "Liveness and readiness endpoints for orchestrators and load balancers.",
+   "use_when": "Every deployable service.",
+   "verification": []
+  },
+  "hexagonal": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Throwaway prototypes and trivial CRUD.",
+   "category": "style",
+   "complements": [
+    "domain-model",
+    "repository",
+    "architecture-tests",
+    "anti-corruption-layer"
+   ],
+   "conflicts": [
+    "active-record"
+   ],
+   "detect": [],
+   "id": "hexagonal",
+   "name": "Hexagonal (Ports and Adapters)",
+   "owner_agent": "solution-architect",
+   "reference": "references/styles.md",
+   "requires": [],
+   "summary": "Domain and use cases in the centre; ports define what the core needs; adapters implement them for HTTP, DB, messaging.",
+   "use_when": "Business logic must outlive frameworks, or several inbound/outbound channels exist.",
+   "verification": [
+    "Domain package has no framework or infrastructure imports",
+    "Every outbound dependency goes through a port interface"
+   ]
+  },
+  "idempotency-key": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Naturally idempotent operations (PUT, GET).",
+   "category": "api",
+   "complements": [
+    "retry",
+    "idempotent-consumer"
+   ],
+   "conflicts": [],
+   "detect": [
+    "(?i)idempotency[-_ ]?key"
+   ],
+   "id": "idempotency-key",
+   "name": "Idempotency Key",
+   "owner_agent": "api-designer",
+   "reference": "references/api-edge.md",
+   "requires": [],
+   "summary": "Clients send a unique key so retried requests are executed once.",
+   "use_when": "Payments, orders and any non-idempotent POST that clients may retry.",
+   "verification": []
+  },
+  "idempotent-consumer": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Never avoid with at-least-once delivery.",
+   "category": "data",
+   "complements": [
+    "transactional-outbox",
+    "idempotency-key"
+   ],
+   "conflicts": [],
+   "detect": [
+    "(?i)\\binbox\\b|processed_messages|idempoten"
+   ],
+   "id": "idempotent-consumer",
+   "name": "Idempotent Consumer / Inbox",
+   "owner_agent": "integration-engineer",
+   "reference": "references/data-consistency.md",
+   "requires": [],
+   "summary": "Consumers record processed message ids so redelivered messages have no extra effect.",
+   "use_when": "Any at-least-once delivery (all brokers, webhooks, retries).",
+   "verification": []
+  },
+  "infrastructure-as-code": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Never avoid.",
+   "category": "delivery",
+   "complements": [],
+   "conflicts": [],
+   "detect": [
+    "(?i)terraform|pulumi|bicep|cloudformation|helm|kustomize|argocd"
+   ],
+   "id": "infrastructure-as-code",
+   "name": "Infrastructure as Code / GitOps",
+   "owner_agent": "sre",
+   "reference": "references/delivery.md",
+   "requires": [],
+   "summary": "Environments are declared in versioned code and applied automatically.",
+   "use_when": "Always for shared environments.",
+   "verification": []
+  },
+  "layered": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Complex business rules or several teams; logic leaks into services and controllers.",
+   "category": "style",
+   "complements": [
+    "service-layer",
+    "repository",
+    "dto"
+   ],
+   "conflicts": [
+    "microservices"
+   ],
+   "detect": [],
+   "id": "layered",
+   "name": "Layered (N-tier)",
+   "owner_agent": "solution-architect",
+   "reference": "references/styles.md",
+   "requires": [],
+   "summary": "Presentation, application, domain and data layers; each depends only on the layer below.",
+   "use_when": "Small team, CRUD-heavy domain, short-lived or internal app.",
+   "verification": [
+    "Controllers never call repositories directly",
+    "No upward dependencies between layers"
+   ]
+  },
+  "least-privilege-iam": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Never share one broad role.",
+   "category": "security",
+   "complements": [],
+   "conflicts": [],
+   "detect": [
+    "(?i)iamRoleStatements|AWS::IAM::Role|google_service_account|serviceAccountName|grant(Read|Write)"
+   ],
+   "id": "least-privilege-iam",
+   "name": "Least-Privilege IAM per Function/Service",
+   "owner_agent": "security-engineer",
+   "reference": "references/cloud-native.md",
+   "requires": [],
+   "summary": "Each function or service has its own identity with only the permissions it needs.",
+   "use_when": "Always in cloud deployments.",
+   "verification": []
+  },
+  "mediator": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Small apps; indirection without benefit.",
+   "category": "application",
+   "complements": [
+    "cqrs",
+    "use-case",
+    "decorator"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "mediator",
+   "name": "Mediator / Command Bus",
+   "owner_agent": "solution-architect",
+   "reference": "references/application.md",
+   "requires": [],
+   "summary": "Requests (commands, queries) are dispatched to handlers through one in-process bus.",
+   "use_when": "Many use cases need shared cross-cutting behaviour (logging, validation, transactions).",
+   "verification": []
+  },
+  "message-router": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Routing logic that belongs in the domain.",
+   "category": "integration",
+   "complements": [],
+   "conflicts": [],
+   "detect": [],
+   "id": "message-router",
+   "name": "Content-Based Router",
+   "owner_agent": "integration-engineer",
+   "reference": "references/integration.md",
+   "requires": [],
+   "summary": "Routes messages to channels based on their content.",
+   "use_when": "Different handling per message type or tenant.",
+   "verification": []
+  },
+  "message-translator": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Same schema both sides.",
+   "category": "integration",
+   "complements": [
+    "anti-corruption-layer"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "message-translator",
+   "name": "Message Translator",
+   "owner_agent": "integration-engineer",
+   "reference": "references/integration.md",
+   "requires": [],
+   "summary": "Converts between message formats or models.",
+   "use_when": "Integrating systems with different schemas.",
+   "verification": []
+  },
+  "metrics-red": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Never avoid.",
+   "category": "observability",
+   "complements": [
+    "slo"
+   ],
+   "conflicts": [],
+   "detect": [
+    "(?i)micrometer|prometheus|metrics"
+   ],
+   "id": "metrics-red",
+   "name": "RED / USE Metrics",
+   "owner_agent": "sre",
+   "reference": "references/observability.md",
+   "requires": [],
+   "summary": "Rate, errors, duration per endpoint; utilisation, saturation, errors per resource.",
+   "use_when": "Every service.",
+   "verification": []
+  },
+  "micro-frontends": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "One team or a small UI; adds bundle and UX consistency cost.",
+   "category": "style",
+   "complements": [
+    "bff"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "micro-frontends",
+   "name": "Micro-frontends",
+   "owner_agent": "api-designer",
+   "reference": "references/styles.md",
+   "requires": [],
+   "summary": "The UI is split into independently built and deployed parts owned by different teams.",
+   "use_when": "Several teams own distinct parts of one large UI.",
+   "verification": []
+  },
+  "microservices": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Fewer than ~4 teams, unclear boundaries, or no platform/ops maturity.",
+   "category": "style",
+   "complements": [
+    "transactional-outbox",
+    "idempotent-consumer",
+    "saga",
+    "circuit-breaker",
+    "contract-testing"
+   ],
+   "conflicts": [
+    "shared-database",
+    "layered"
+   ],
+   "detect": [],
+   "id": "microservices",
+   "name": "Microservices",
+   "owner_agent": "solution-architect",
+   "reference": "references/styles.md",
+   "requires": [
+    "database-per-service",
+    "distributed-tracing",
+    "correlation-id",
+    "api-gateway",
+    "health-check"
+   ],
+   "summary": "Independently deployable services, each owning one bounded context and its data.",
+   "use_when": "Several teams need independent deploys, or contexts have very different scaling needs.",
+   "verification": [
+    "No two services share a database schema",
+    "Every service exposes health endpoints and traces"
+   ]
+  },
+  "modular-monolith": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Parts need independent scaling or release cadence that one deployable cannot give.",
+   "category": "style",
+   "complements": [
+    "hexagonal",
+    "domain-events",
+    "transactional-outbox",
+    "architecture-tests",
+    "module-facade"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "modular-monolith",
+   "name": "Modular Monolith",
+   "owner_agent": "solution-architect",
+   "reference": "references/styles.md",
+   "requires": [
+    "bounded-context"
+   ],
+   "summary": "One deployable split into modules along bounded contexts, each with a public API and private internals.",
+   "use_when": "Default for new enterprise apps: clear boundaries without distributed-system cost.",
+   "verification": [
+    "Modules talk only through facades or events",
+    "No module reads another module's tables"
+   ]
+  },
+  "module-facade": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Never avoid in a modular monolith.",
+   "category": "application",
+   "complements": [
+    "modular-monolith"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "module-facade",
+   "name": "Module Facade (Published API)",
+   "owner_agent": "solution-architect",
+   "reference": "references/application.md",
+   "requires": [],
+   "summary": "Each module exposes one public API; everything else is internal.",
+   "use_when": "Modular monoliths.",
+   "verification": [
+    "Other modules import only the facade package"
+   ]
+  },
+  "multi-tenancy": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Single-customer systems.",
+   "category": "security",
+   "complements": [
+    "row-level-security",
+    "rate-limiter",
+    "feature-flags"
+   ],
+   "conflicts": [],
+   "detect": [
+    "(?i)tenant"
+   ],
+   "id": "multi-tenancy",
+   "name": "Multi-Tenancy (silo / pool / bridge)",
+   "owner_agent": "security-engineer",
+   "reference": "references/security-tenancy.md",
+   "requires": [
+    "tenant-context"
+   ],
+   "summary": "One system serves many customers with a chosen isolation model.",
+   "use_when": "SaaS products.",
+   "verification": []
+  },
+  "oauth2-oidc": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Never roll your own auth instead.",
+   "category": "security",
+   "complements": [
+    "rbac",
+    "abac"
+   ],
+   "conflicts": [],
+   "detect": [
+    "(?i)oauth|openid|oidc|jwt"
+   ],
+   "id": "oauth2-oidc",
+   "name": "OAuth2 / OpenID Connect",
+   "owner_agent": "security-engineer",
+   "reference": "references/security-tenancy.md",
+   "requires": [],
+   "summary": "Delegated authentication with an identity provider and short-lived tokens.",
+   "use_when": "Any multi-user enterprise app.",
+   "verification": []
+  },
+  "observer": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Cross-process; use publish-subscribe.",
+   "category": "building-block",
+   "complements": [],
+   "conflicts": [],
+   "detect": [],
+   "id": "observer",
+   "name": "Observer",
+   "owner_agent": "domain-modeler",
+   "reference": "references/building-blocks.md",
+   "requires": [],
+   "summary": "Objects subscribe to changes of another object.",
+   "use_when": "In-process notifications.",
+   "verification": []
+  },
+  "optimistic-locking": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Heavy contention on the same rows.",
+   "category": "application",
+   "complements": [
+    "aggregate"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "optimistic-locking",
+   "name": "Optimistic Offline Lock",
+   "owner_agent": "solution-architect",
+   "reference": "references/application.md",
+   "requires": [],
+   "summary": "Detects concurrent updates with a version column and rejects stale writes.",
+   "use_when": "Concurrent edits are possible but rare.",
+   "verification": []
+  },
+  "point-to-point": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Broadcasting facts.",
+   "category": "integration",
+   "complements": [
+    "competing-consumers"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "point-to-point",
+   "name": "Point-to-Point Channel",
+   "owner_agent": "integration-engineer",
+   "reference": "references/integration.md",
+   "requires": [],
+   "summary": "Each message is consumed by exactly one receiver.",
+   "use_when": "Work queues and commands.",
+   "verification": []
+  },
+  "process-manager": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Linear flows; a saga or choreography is simpler.",
+   "category": "integration",
+   "complements": [
+    "saga"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "process-manager",
+   "name": "Process Manager",
+   "owner_agent": "integration-engineer",
+   "reference": "references/integration.md",
+   "requires": [],
+   "summary": "A stateful component routes a message through steps decided at runtime.",
+   "use_when": "Complex, branching multi-step workflows.",
+   "verification": []
+  },
+  "publish-subscribe": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "One specific receiver; use point-to-point.",
+   "category": "integration",
+   "complements": [
+    "idempotent-consumer",
+    "dead-letter-channel"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "publish-subscribe",
+   "name": "Publish-Subscribe Channel",
+   "owner_agent": "integration-engineer",
+   "reference": "references/integration.md",
+   "requires": [],
+   "summary": "One message is delivered to every interested subscriber.",
+   "use_when": "Many consumers of the same event.",
+   "verification": []
+  },
+  "queue-load-leveling": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Low-latency synchronous needs.",
+   "category": "resilience",
+   "complements": [
+    "competing-consumers"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "queue-load-leveling",
+   "name": "Queue-Based Load Leveling",
+   "owner_agent": "sre",
+   "reference": "references/resilience.md",
+   "requires": [],
+   "summary": "A queue between producer and consumer absorbs bursts.",
+   "use_when": "Bursty workloads against limited capacity.",
+   "verification": []
+  },
+  "rate-limiter": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Internal low-volume calls.",
+   "category": "resilience",
+   "complements": [
+    "api-gateway"
+   ],
+   "conflicts": [],
+   "detect": [
+    "(?i)rate.?limit"
+   ],
+   "id": "rate-limiter",
+   "name": "Rate Limiter",
+   "owner_agent": "sre",
+   "reference": "references/resilience.md",
+   "requires": [],
+   "summary": "Limits request rates per client, tenant or dependency.",
+   "use_when": "Public APIs, multi-tenant systems, fragile downstreams.",
+   "verification": []
+  },
+  "rbac": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Fine-grained, attribute-dependent rules (use ABAC).",
+   "category": "security",
+   "complements": [
+    "abac"
+   ],
+   "conflicts": [],
+   "detect": [
+    "(?i)hasRole|@RolesAllowed|roles?\\b"
+   ],
+   "id": "rbac",
+   "name": "Role-Based Access Control",
+   "owner_agent": "security-engineer",
+   "reference": "references/security-tenancy.md",
+   "requires": [],
+   "summary": "Permissions are granted to roles; users get roles.",
+   "use_when": "Stable, coarse permissions.",
+   "verification": []
+  },
+  "read-model": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "When eventual consistency is unacceptable for that screen.",
+   "category": "data",
+   "complements": [
+    "cqrs",
+    "cdc"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "read-model",
+   "name": "Read Model / Materialized View",
+   "owner_agent": "integration-engineer",
+   "reference": "references/data-consistency.md",
+   "requires": [],
+   "summary": "Precomputed, query-shaped projections updated from events or CDC.",
+   "use_when": "Expensive joins, cross-context queries, dashboards.",
+   "verification": []
+  },
+  "repository": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Reporting queries; use read models instead.",
+   "category": "application",
+   "complements": [
+    "unit-of-work",
+    "data-mapper",
+    "specification"
+   ],
+   "conflicts": [],
+   "detect": [
+    "Repository\\b"
+   ],
+   "id": "repository",
+   "name": "Repository",
+   "owner_agent": "domain-modeler",
+   "reference": "references/application.md",
+   "requires": [],
+   "summary": "A collection-like interface for loading and saving aggregates, hiding persistence.",
+   "use_when": "Domain model with aggregates.",
+   "verification": []
+  },
+  "retry": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Non-idempotent operations without an idempotency key.",
+   "category": "resilience",
+   "complements": [
+    "idempotency-key",
+    "circuit-breaker"
+   ],
+   "conflicts": [],
+   "detect": [
+    "(?i)\\bretry\\b|backoff"
+   ],
+   "id": "retry",
+   "name": "Retry with Backoff and Jitter",
+   "owner_agent": "sre",
+   "reference": "references/resilience.md",
+   "requires": [
+    "timeout"
+   ],
+   "summary": "Retries transient failures with exponential backoff, jitter and a cap.",
+   "use_when": "Transient network and 5xx failures.",
+   "verification": []
+  },
+  "row-level-security": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Silo model.",
+   "category": "security",
+   "complements": [],
+   "conflicts": [],
+   "detect": [
+    "(?i)row level security|ENABLE ROW LEVEL SECURITY|\\bRLS\\b"
+   ],
+   "id": "row-level-security",
+   "name": "Row-Level Security",
+   "owner_agent": "security-engineer",
+   "reference": "references/security-tenancy.md",
+   "requires": [
+    "tenant-context"
+   ],
+   "summary": "The database enforces tenant or ownership filters on every row.",
+   "use_when": "Pool multi-tenancy on Postgres/SQL Server.",
+   "verification": []
+  },
+  "saga": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "A single database transaction can do the job.",
+   "category": "data",
+   "complements": [
+    "process-manager",
+    "dead-letter-channel"
+   ],
+   "conflicts": [
+    "distributed-transaction"
+   ],
+   "detect": [
+    "\\bSaga\\b"
+   ],
+   "id": "saga",
+   "name": "Saga",
+   "owner_agent": "integration-engineer",
+   "reference": "references/data-consistency.md",
+   "requires": [
+    "transactional-outbox",
+    "idempotent-consumer"
+   ],
+   "summary": "A long-running business transaction across services as local steps with compensating actions (orchestrated or choreographed).",
+   "use_when": "A business operation spans several contexts that own their data.",
+   "verification": [
+    "Every step has a compensation or is a pivot",
+    "Saga state is persisted",
+    "Timeouts are handled"
+   ]
+  },
+  "scatter-gather": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "When one provider is enough.",
+   "category": "integration",
+   "complements": [],
+   "conflicts": [],
+   "detect": [],
+   "id": "scatter-gather",
+   "name": "Scatter-Gather",
+   "owner_agent": "integration-engineer",
+   "reference": "references/integration.md",
+   "requires": [],
+   "summary": "Broadcasts a request and aggregates the replies.",
+   "use_when": "Quotes or lookups from several providers.",
+   "verification": []
+  },
+  "secrets-management": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Never commit secrets.",
+   "category": "security",
+   "complements": [],
+   "conflicts": [],
+   "detect": [
+    "(?i)vault|secretsmanager|keyvault|kms"
+   ],
+   "id": "secrets-management",
+   "name": "Secrets Management",
+   "owner_agent": "security-engineer",
+   "reference": "references/security-tenancy.md",
+   "requires": [],
+   "summary": "Secrets live in a vault/KMS, are injected at runtime and rotated.",
+   "use_when": "Always.",
+   "verification": []
+  },
+  "serverless": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Long-running, latency-critical or chatty workloads.",
+   "category": "style",
+   "complements": [
+    "event-driven",
+    "claim-check",
+    "idempotent-consumer"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "serverless",
+   "name": "Serverless",
+   "owner_agent": "sre",
+   "reference": "references/styles.md",
+   "requires": [],
+   "summary": "Functions triggered by events or HTTP, scaled and billed per invocation.",
+   "use_when": "Spiky or event-triggered workloads, glue code, low ops capacity.",
+   "verification": []
+  },
+  "service-discovery": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Single deployable.",
+   "category": "api",
+   "complements": [
+    "api-gateway",
+    "sidecar",
+    "health-check"
+   ],
+   "conflicts": [],
+   "detect": [
+    "(?i)consul|eureka|cloud.?map|servicediscovery|svc\\.cluster\\.local"
+   ],
+   "id": "service-discovery",
+   "name": "Service Discovery",
+   "owner_agent": "sre",
+   "reference": "references/cloud-native.md",
+   "requires": [
+    "microservices"
+   ],
+   "summary": "Services find each other through a registry or platform DNS instead of hard-coded addresses.",
+   "use_when": "Microservices on dynamic infrastructure (Kubernetes, ECS, Cloud Run).",
+   "verification": []
+  },
+  "service-layer": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Never put business rules here; keep it thin.",
+   "category": "application",
+   "complements": [
+    "unit-of-work",
+    "dto",
+    "domain-model"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "service-layer",
+   "name": "Service Layer",
+   "owner_agent": "solution-architect",
+   "reference": "references/application.md",
+   "requires": [],
+   "summary": "Defines the application's boundary as a set of operations that coordinate domain objects and transactions.",
+   "use_when": "Several entry points (HTTP, jobs, messages) share the same operations.",
+   "verification": [
+    "Services orchestrate; rules live in the domain"
+   ]
+  },
+  "shared-database": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Microservices; it couples deploys and schemas.",
+   "category": "data",
+   "complements": [],
+   "conflicts": [
+    "microservices",
+    "database-per-service"
+   ],
+   "detect": [],
+   "id": "shared-database",
+   "name": "Shared Database",
+   "owner_agent": "solution-architect",
+   "reference": "references/data-consistency.md",
+   "requires": [],
+   "summary": "Several services read and write the same schema.",
+   "use_when": "Transitional step during migration only.",
+   "verification": []
+  },
+  "shared-kernel": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Anything that changes often; it couples releases.",
+   "category": "ddd",
+   "complements": [],
+   "conflicts": [],
+   "detect": [],
+   "id": "shared-kernel",
+   "name": "Shared Kernel",
+   "owner_agent": "domain-modeler",
+   "reference": "references/ddd.md",
+   "requires": [
+    "bounded-context"
+   ],
+   "summary": "A small, jointly owned model shared by two contexts.",
+   "use_when": "Two tightly collaborating teams with a genuinely common core (e.g. Money).",
+   "verification": []
+  },
+  "sidecar": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Few services; adds operational complexity.",
+   "category": "api",
+   "complements": [],
+   "conflicts": [],
+   "detect": [],
+   "id": "sidecar",
+   "name": "Sidecar / Service Mesh",
+   "owner_agent": "sre",
+   "reference": "references/api-edge.md",
+   "requires": [
+    "microservices"
+   ],
+   "summary": "Cross-cutting networking (mTLS, retries, telemetry) runs beside each service.",
+   "use_when": "Many services in Kubernetes with uniform policies.",
+   "verification": []
+  },
+  "slo": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Prototypes.",
+   "category": "observability",
+   "complements": [],
+   "conflicts": [],
+   "detect": [
+    "(?i)\\bslo\\b"
+   ],
+   "id": "slo",
+   "name": "SLOs and Error Budgets",
+   "owner_agent": "sre",
+   "reference": "references/observability.md",
+   "requires": [
+    "metrics-red"
+   ],
+   "summary": "Explicit reliability targets drive alerting and release decisions.",
+   "use_when": "Production services with users.",
+   "verification": []
+  },
+  "snapshotting": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Short streams.",
+   "category": "data",
+   "complements": [],
+   "conflicts": [],
+   "detect": [],
+   "id": "snapshotting",
+   "name": "Snapshotting",
+   "owner_agent": "integration-engineer",
+   "reference": "references/data-consistency.md",
+   "requires": [
+    "event-sourcing"
+   ],
+   "summary": "Periodic snapshots speed up rebuilding event-sourced aggregates.",
+   "use_when": "Long event streams.",
+   "verification": []
+  },
+  "specification": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "One-off conditions.",
+   "category": "ddd",
+   "complements": [
+    "repository"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "specification",
+   "name": "Specification",
+   "owner_agent": "domain-modeler",
+   "reference": "references/ddd.md",
+   "requires": [],
+   "summary": "Encapsulates a business rule or query criterion as a composable object.",
+   "use_when": "Rules are reused, combined, or used both for validation and querying.",
+   "verification": []
+  },
+  "splitter-aggregator": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Simple single-message flows.",
+   "category": "integration",
+   "complements": [
+    "scatter-gather"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "splitter-aggregator",
+   "name": "Splitter / Aggregator",
+   "owner_agent": "integration-engineer",
+   "reference": "references/integration.md",
+   "requires": [],
+   "summary": "Splits a composite message and later recombines the results.",
+   "use_when": "Batch or fan-out/fan-in processing.",
+   "verification": []
+  },
+  "storage-first-api": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Requests that need a synchronous business answer.",
+   "category": "api",
+   "complements": [
+    "queue-load-leveling",
+    "idempotent-consumer"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "storage-first-api",
+   "name": "Storage-First API",
+   "owner_agent": "api-designer",
+   "reference": "references/cloud-native.md",
+   "requires": [
+    "async-request-reply"
+   ],
+   "summary": "The API gateway writes requests straight to a queue, bus or table; functions process them asynchronously.",
+   "use_when": "High-volume ingestion where the client does not need the result immediately.",
+   "verification": []
+  },
+  "strangler-fig": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Greenfield.",
+   "category": "api",
+   "complements": [
+    "api-gateway",
+    "cdc",
+    "contract-testing"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "strangler-fig",
+   "name": "Strangler Fig",
+   "owner_agent": "solution-architect",
+   "reference": "references/api-edge.md",
+   "requires": [
+    "anti-corruption-layer"
+   ],
+   "summary": "Gradually replace a legacy system by routing features one by one to new code.",
+   "use_when": "Legacy modernization without a big-bang rewrite.",
+   "verification": []
+  },
+  "strategy": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "One fixed behaviour.",
+   "category": "building-block",
+   "complements": [],
+   "conflicts": [],
+   "detect": [],
+   "id": "strategy",
+   "name": "Strategy",
+   "owner_agent": "domain-modeler",
+   "reference": "references/building-blocks.md",
+   "requires": [],
+   "summary": "Interchangeable algorithms behind one interface.",
+   "use_when": "Behaviour varies by tenant, country, product type.",
+   "verification": []
+  },
+  "structured-logging": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Never avoid.",
+   "category": "observability",
+   "complements": [
+    "correlation-id"
+   ],
+   "conflicts": [],
+   "detect": [
+    "(?i)logstash|structlog|pino|serilog|json.?log"
+   ],
+   "id": "structured-logging",
+   "name": "Structured Logging",
+   "owner_agent": "sre",
+   "reference": "references/observability.md",
+   "requires": [],
+   "summary": "Logs are JSON with consistent fields (level, service, trace_id, tenant).",
+   "use_when": "Always.",
+   "verification": []
+  },
+  "tenant-context": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Silo model with separate deployments.",
+   "category": "security",
+   "complements": [
+    "row-level-security"
+   ],
+   "conflicts": [],
+   "detect": [
+    "(?i)tenant.?context|current.?tenant"
+   ],
+   "id": "tenant-context",
+   "name": "Tenant Context Propagation",
+   "owner_agent": "security-engineer",
+   "reference": "references/security-tenancy.md",
+   "requires": [],
+   "summary": "The current tenant travels with every request, job and message and scopes every query.",
+   "use_when": "Pool or bridge multi-tenancy.",
+   "verification": []
+  },
+  "test-pyramid": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Never invert it.",
+   "category": "testing",
+   "complements": [],
+   "conflicts": [],
+   "detect": [],
+   "id": "test-pyramid",
+   "name": "Test Pyramid",
+   "owner_agent": "test-engineer",
+   "reference": "references/testing.md",
+   "requires": [],
+   "summary": "Many fast unit tests, fewer integration tests, few end-to-end tests.",
+   "use_when": "Always.",
+   "verification": []
+  },
+  "testcontainers": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Pure domain logic (unit tests).",
+   "category": "testing",
+   "complements": [],
+   "conflicts": [],
+   "detect": [
+    "(?i)testcontainers"
+   ],
+   "id": "testcontainers",
+   "name": "Integration Tests with Real Infrastructure",
+   "owner_agent": "test-engineer",
+   "reference": "references/testing.md",
+   "requires": [],
+   "summary": "Tests run against real databases and brokers in containers.",
+   "use_when": "Persistence, messaging and outbox code.",
+   "verification": []
+  },
+  "timeout": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Never avoid.",
+   "category": "resilience",
+   "complements": [
+    "retry",
+    "circuit-breaker"
+   ],
+   "conflicts": [],
+   "detect": [
+    "(?i)timeout"
+   ],
+   "id": "timeout",
+   "name": "Timeout",
+   "owner_agent": "sre",
+   "reference": "references/resilience.md",
+   "requires": [],
+   "summary": "Every remote call has an explicit upper bound.",
+   "use_when": "Every remote call. Always.",
+   "verification": []
+  },
+  "transaction-script": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Growing rule complexity; duplicated logic across scripts.",
+   "category": "application",
+   "complements": [],
+   "conflicts": [
+    "domain-model"
+   ],
+   "detect": [],
+   "id": "transaction-script",
+   "name": "Transaction Script",
+   "owner_agent": "solution-architect",
+   "reference": "references/application.md",
+   "requires": [],
+   "summary": "Each operation is one procedure that runs the whole business transaction.",
+   "use_when": "Simple logic, few rules.",
+   "verification": []
+  },
+  "transactional-outbox": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "No events are published, or the store and broker share a transaction.",
+   "category": "data",
+   "complements": [
+    "idempotent-consumer",
+    "cdc",
+    "saga"
+   ],
+   "conflicts": [
+    "distributed-transaction"
+   ],
+   "detect": [
+    "(?i)outbox"
+   ],
+   "id": "transactional-outbox",
+   "name": "Transactional Outbox",
+   "owner_agent": "integration-engineer",
+   "reference": "references/data-consistency.md",
+   "requires": [
+    "domain-events"
+   ],
+   "summary": "Events are written to an outbox table in the same transaction as the state change, then relayed to the broker.",
+   "use_when": "Any service that changes state and publishes events.",
+   "verification": [
+    "Event row inserted in the same transaction as the aggregate",
+    "Relay marks rows published and retries",
+    "Consumers deduplicate by message id"
+   ]
+  },
+  "twelve-factor": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Never avoid.",
+   "category": "delivery",
+   "complements": [
+    "externalized-config"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "twelve-factor",
+   "name": "Twelve-Factor App",
+   "owner_agent": "sre",
+   "reference": "references/delivery.md",
+   "requires": [],
+   "summary": "Config in env, stateless processes, disposability, dev/prod parity.",
+   "use_when": "Any cloud-deployed service.",
+   "verification": []
+  },
+  "ubiquitous-language": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Never.",
+   "category": "ddd",
+   "complements": [
+    "bounded-context"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "ubiquitous-language",
+   "name": "Ubiquitous Language",
+   "owner_agent": "domain-modeler",
+   "reference": "references/ddd.md",
+   "requires": [],
+   "summary": "Code, docs and conversations use the same domain terms, per context.",
+   "use_when": "Always.",
+   "verification": []
+  },
+  "unit-of-work": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Most ORMs already provide it (JPA, EF Core, SQLAlchemy session).",
+   "category": "application",
+   "complements": [
+    "repository",
+    "transactional-outbox"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "unit-of-work",
+   "name": "Unit of Work",
+   "owner_agent": "solution-architect",
+   "reference": "references/application.md",
+   "requires": [],
+   "summary": "Tracks changes during a business transaction and commits them atomically.",
+   "use_when": "Several aggregates or the outbox are written in one transaction.",
+   "verification": []
+  },
+  "use-case": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Tiny apps.",
+   "category": "application",
+   "complements": [
+    "mediator",
+    "clean-architecture"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "use-case",
+   "name": "Use Case / Interactor",
+   "owner_agent": "solution-architect",
+   "reference": "references/application.md",
+   "requires": [],
+   "summary": "One class per application operation (PlaceOrder) with explicit input and output.",
+   "use_when": "Clean architecture, many operations, need for clear transaction boundaries.",
+   "verification": []
+  },
+  "valet-key": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Small payloads.",
+   "category": "security",
+   "complements": [
+    "claim-check"
+   ],
+   "conflicts": [],
+   "detect": [
+    "(?i)presign|sas.?token"
+   ],
+   "id": "valet-key",
+   "name": "Valet Key",
+   "owner_agent": "security-engineer",
+   "reference": "references/security-tenancy.md",
+   "requires": [],
+   "summary": "Clients get time-limited, scoped tokens (pre-signed URLs) to access storage directly.",
+   "use_when": "Large uploads and downloads.",
+   "verification": []
+  },
+  "value-object": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Never avoid; replaces primitive obsession.",
+   "category": "ddd",
+   "complements": [
+    "entity"
+   ],
+   "conflicts": [],
+   "detect": [],
+   "id": "value-object",
+   "name": "Value Object",
+   "owner_agent": "domain-modeler",
+   "reference": "references/ddd.md",
+   "requires": [],
+   "summary": "An immutable object compared by value (Money, Email, DateRange) that validates itself.",
+   "use_when": "Any domain concept defined by its attributes.",
+   "verification": []
+  },
+  "workflow-orchestration": {
+   "applies_to_styles": [
+    "any"
+   ],
+   "avoid_when": "Single-step handlers.",
+   "category": "integration",
+   "complements": [
+    "saga",
+    "function-per-use-case",
+    "dead-letter-channel"
+   ],
+   "conflicts": [],
+   "detect": [
+    "(?i)stepfunctions|states:|AWS::StepFunctions|google_workflows|workflows\\.googleapis|StateMachine"
+   ],
+   "id": "workflow-orchestration",
+   "name": "Managed Workflow Orchestration",
+   "owner_agent": "integration-engineer",
+   "reference": "references/cloud-native.md",
+   "requires": [],
+   "summary": "A managed state machine (AWS Step Functions, GCP Workflows) coordinates steps, retries, timeouts and compensations.",
+   "use_when": "Multi-step serverless processes and orchestrated sagas.",
+   "verification": []
+  }
+ },
+ "version": 1
+}

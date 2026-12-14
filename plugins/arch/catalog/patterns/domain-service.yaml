@@ -1,0 +1,12 @@
+id: domain-service
+name: Domain Service
+category: ddd
+summary: Stateless domain logic that does not belong to a single aggregate.
+use_when: Logic spans several aggregates.
+avoid_when: Logic that belongs on an entity.
+complements:
+- aggregate
+applies_to_styles:
+- any
+owner_agent: domain-modeler
+reference: references/ddd.md

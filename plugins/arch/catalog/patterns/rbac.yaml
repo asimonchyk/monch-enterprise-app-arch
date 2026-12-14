@@ -1,0 +1,14 @@
+id: rbac
+name: Role-Based Access Control
+category: security
+summary: Permissions are granted to roles; users get roles.
+use_when: Stable, coarse permissions.
+avoid_when: Fine-grained, attribute-dependent rules (use ABAC).
+complements:
+- abac
+applies_to_styles:
+- any
+owner_agent: security-engineer
+detect:
+- (?i)hasRole|@RolesAllowed|roles?\b
+reference: references/security-tenancy.md

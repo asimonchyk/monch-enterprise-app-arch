@@ -1,0 +1,12 @@
+id: async-request-reply
+name: Asynchronous Request-Reply
+category: integration
+summary: Long operations return 202 with a status URL or a callback.
+use_when: Operations that take longer than an HTTP timeout.
+avoid_when: Fast operations.
+complements:
+- idempotency-key
+applies_to_styles:
+- any
+owner_agent: integration-engineer
+reference: references/integration.md

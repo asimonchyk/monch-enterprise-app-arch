@@ -1,0 +1,15 @@
+id: context-map
+name: Context Map
+category: ddd
+summary: Documents relationships between bounded contexts (customer/supplier, conformist, ACL, shared kernel, open
+  host).
+use_when: Two or more contexts exist.
+avoid_when: Single-context systems.
+requires:
+- bounded-context
+complements:
+- anti-corruption-layer
+applies_to_styles:
+- any
+owner_agent: domain-modeler
+reference: references/ddd.md

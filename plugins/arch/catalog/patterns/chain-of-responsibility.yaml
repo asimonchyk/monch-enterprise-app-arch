@@ -1,0 +1,10 @@
+id: chain-of-responsibility
+name: Chain of Responsibility / Pipeline
+category: building-block
+summary: A request passes through a chain of handlers (middleware).
+use_when: Validation, authorization, enrichment pipelines.
+avoid_when: Single-step handling.
+applies_to_styles:
+- any
+owner_agent: domain-modeler
+reference: references/building-blocks.md

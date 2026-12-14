@@ -1,0 +1,14 @@
+id: domain-events
+name: Domain Events
+category: ddd
+summary: Facts raised by aggregates when something meaningful happened (OrderPlaced).
+use_when: Other parts of the system must react to state changes.
+avoid_when: No one reacts; do not add events speculatively.
+complements:
+- transactional-outbox
+- publish-subscribe
+- event-sourcing
+applies_to_styles:
+- any
+owner_agent: domain-modeler
+reference: references/ddd.md

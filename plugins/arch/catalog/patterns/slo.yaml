@@ -1,0 +1,14 @@
+id: slo
+name: SLOs and Error Budgets
+category: observability
+summary: Explicit reliability targets drive alerting and release decisions.
+use_when: Production services with users.
+avoid_when: Prototypes.
+requires:
+- metrics-red
+applies_to_styles:
+- any
+owner_agent: sre
+detect:
+- (?i)\bslo\b
+reference: references/observability.md

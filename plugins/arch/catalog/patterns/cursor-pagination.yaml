@@ -1,0 +1,10 @@
+id: cursor-pagination
+name: Cursor Pagination
+category: api
+summary: Pages through large collections with stable cursors instead of offsets.
+use_when: Large or frequently changing collections.
+avoid_when: Small static lists.
+applies_to_styles:
+- any
+owner_agent: api-designer
+reference: references/api-edge.md

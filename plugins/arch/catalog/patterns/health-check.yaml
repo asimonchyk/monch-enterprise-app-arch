@@ -1,0 +1,12 @@
+id: health-check
+name: Health Check Endpoints
+category: resilience
+summary: Liveness and readiness endpoints for orchestrators and load balancers.
+use_when: Every deployable service.
+avoid_when: Never avoid.
+applies_to_styles:
+- any
+owner_agent: sre
+detect:
+- (?i)health|actuator|readiness|liveness
+reference: references/resilience.md

@@ -1,0 +1,16 @@
+{
+  "name": "monch-enterprise-app-guide",
+  "description": "Enterprise architecture patterns for Claude Code: pick a proven stack, apply patterns safely, and get recommendations as your application grows.",
+  "owner": {
+    "name": "monch-enterprise-app-guide contributors"
+  },
+  "plugins": [
+    {
+      "name": "monch-arch",
+      "source": "./plugins/arch",
+      "description": "Architecture agents, a composable pattern catalog, guardrail hooks and a growth advisor for enterprise applications.",
+      "category": "development",
+      "keywords": ["architecture", "ddd", "microservices", "cqrs", "saga", "enterprise", "patterns"]
+    }
+  ]
+}

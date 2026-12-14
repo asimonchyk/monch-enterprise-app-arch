@@ -1,0 +1,14 @@
+id: feature-flags
+name: Feature Flags
+category: delivery
+summary: Behaviour toggled at runtime for gradual rollout, experiments and kill switches.
+use_when: Trunk-based development, canary releases, per-tenant features.
+avoid_when: Long-lived flags without cleanup.
+complements:
+- canary-release
+applies_to_styles:
+- any
+owner_agent: sre
+detect:
+- (?i)feature.?flag|launchdarkly|unleash|flagsmith|openfeature
+reference: references/delivery.md

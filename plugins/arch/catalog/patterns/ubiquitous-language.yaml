@@ -1,0 +1,12 @@
+id: ubiquitous-language
+name: Ubiquitous Language
+category: ddd
+summary: Code, docs and conversations use the same domain terms, per context.
+use_when: Always.
+avoid_when: Never.
+complements:
+- bounded-context
+applies_to_styles:
+- any
+owner_agent: domain-modeler
+reference: references/ddd.md

@@ -1,0 +1,16 @@
+id: distributed-tracing
+name: Distributed Tracing (OpenTelemetry)
+category: observability
+summary: Spans across services show where time goes and where errors start.
+use_when: Microservices and event-driven systems.
+avoid_when: Single small process (still cheap to add).
+requires:
+- correlation-id
+complements:
+- metrics-red
+applies_to_styles:
+- any
+owner_agent: sre
+detect:
+- (?i)opentelemetry|otel|jaeger|zipkin
+reference: references/observability.md

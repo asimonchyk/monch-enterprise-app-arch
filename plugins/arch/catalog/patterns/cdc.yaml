@@ -1,0 +1,16 @@
+id: cdc
+name: Change Data Capture
+category: data
+summary: Database changes are streamed from the log (e.g. Debezium) to other systems.
+use_when: Legacy databases, outbox relay without polling, feeding read models.
+avoid_when: When you can publish domain events directly.
+complements:
+- transactional-outbox
+- read-model
+- strangler-fig
+applies_to_styles:
+- any
+owner_agent: integration-engineer
+detect:
+- (?i)debezium
+reference: references/data-consistency.md

@@ -1,0 +1,12 @@
+id: shared-kernel
+name: Shared Kernel
+category: ddd
+summary: A small, jointly owned model shared by two contexts.
+use_when: Two tightly collaborating teams with a genuinely common core (e.g. Money).
+avoid_when: Anything that changes often; it couples releases.
+requires:
+- bounded-context
+applies_to_styles:
+- any
+owner_agent: domain-modeler
+reference: references/ddd.md

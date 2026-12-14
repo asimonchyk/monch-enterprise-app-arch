@@ -1,0 +1,18 @@
+id: clean-architecture
+name: Clean / Onion Architecture
+category: style
+summary: Concentric layers (entities, use cases, interface adapters, frameworks) with dependencies pointing inwards.
+use_when: Same as hexagonal, when you want explicit use-case classes.
+avoid_when: Small apps where the ceremony outweighs the benefit.
+complements:
+- hexagonal
+- use-case
+- mediator
+conflicts:
+- active-record
+applies_to_styles:
+- any
+owner_agent: solution-architect
+verification:
+- Use cases depend only on entities and ports
+reference: references/styles.md

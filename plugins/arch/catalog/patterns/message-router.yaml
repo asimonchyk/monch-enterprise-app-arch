@@ -1,0 +1,10 @@
+id: message-router
+name: Content-Based Router
+category: integration
+summary: Routes messages to channels based on their content.
+use_when: Different handling per message type or tenant.
+avoid_when: Routing logic that belongs in the domain.
+applies_to_styles:
+- any
+owner_agent: integration-engineer
+reference: references/integration.md

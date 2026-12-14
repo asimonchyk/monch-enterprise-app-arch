@@ -1,0 +1,18 @@
+id: multi-tenancy
+name: Multi-Tenancy (silo / pool / bridge)
+category: security
+summary: One system serves many customers with a chosen isolation model.
+use_when: SaaS products.
+avoid_when: Single-customer systems.
+requires:
+- tenant-context
+complements:
+- row-level-security
+- rate-limiter
+- feature-flags
+applies_to_styles:
+- any
+owner_agent: security-engineer
+detect:
+- (?i)tenant
+reference: references/security-tenancy.md

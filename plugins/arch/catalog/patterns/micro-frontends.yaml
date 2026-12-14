@@ -1,0 +1,12 @@
+id: micro-frontends
+name: Micro-frontends
+category: style
+summary: The UI is split into independently built and deployed parts owned by different teams.
+use_when: Several teams own distinct parts of one large UI.
+avoid_when: One team or a small UI; adds bundle and UX consistency cost.
+complements:
+- bff
+applies_to_styles:
+- any
+owner_agent: api-designer
+reference: references/styles.md

@@ -1,0 +1,95 @@
+{
+  "id": "php",
+  "name": "PHP",
+  "extensions": [
+    ".php"
+  ],
+  "manifests": [
+    "composer.json"
+  ],
+  "import_style": "namespace",
+  "domain_forbidden": [
+    "Aws\\",
+    "Doctrine\\DBAL",
+    "Doctrine\\ORM",
+    "Google\\Cloud\\",
+    "GuzzleHttp\\",
+    "Illuminate\\",
+    "Laravel\\",
+    "PhpAmqpLib\\",
+    "Predis\\",
+    "Symfony\\Bundle",
+    "Symfony\\Component\\HttpFoundation",
+    "Symfony\\Component\\HttpKernel"
+  ],
+  "arch_test": {
+    "tool": "Deptrac",
+    "detect": "deptrac|phpat|phparkitect",
+    "config_file": "deptrac.yaml",
+    "run": "vendor/bin/deptrac analyse"
+  },
+  "test_infra": "PHPUnit or Pest + testcontainers-php (or docker compose services in CI)",
+  "layout": "src/<Context>/{Domain,Application,Infrastructure,UI}/ mapped through composer.json PSR-4 (\"App\\\\\": \"src/\")",
+  "recipes": "references/recipes/php.md",
+  "frameworks": [
+    {
+      "id": "laravel",
+      "name": "Laravel",
+      "detect": [
+        "laravel/framework"
+      ],
+      "native_patterns": [
+        "active-record"
+      ],
+      "domain_forbidden": [
+        "Illuminate\\",
+        "App\\Models\\"
+      ],
+      "layout": "app/Modules/<Context>/{Domain,Application,Infrastructure,Http} (or src/<Context>/ with its own PSR-4 root); one ServiceProvider per context registers bindings from ports to adapters.",
+      "notes": "Eloquent models are Active Record. For contexts with real business rules keep Eloquent models in Infrastructure and map them to plain domain objects; for CRUD contexts Eloquent directly is acceptable (record an ADR). Laravel events and queued listeners are not transactional with the DB: use an outbox table written in DB::transaction and a scheduled relay command.",
+      "libraries": {
+        "transactional-outbox": "outbox table written inside DB::transaction + scheduled artisan relay command",
+        "idempotent-consumer": "processed_messages table with unique message_id in queue jobs",
+        "oauth2-oidc": "Laravel Passport, Sanctum, or Socialite with an OIDC provider",
+        "rbac": "spatie/laravel-permission",
+        "health-check": "spatie/laravel-health",
+        "circuit-breaker": "ackintosh/ganesha",
+        "distributed-tracing": "open-telemetry/opentelemetry-auto-laravel",
+        "feature-flags": "laravel/pennant",
+        "multi-tenancy": "stancl/tenancy or spatie/laravel-multitenancy",
+        "expand-contract": "Laravel migrations",
+        "architecture-tests": "Pest arch() expectations or Deptrac"
+      }
+    },
+    {
+      "id": "symfony",
+      "name": "Symfony",
+      "detect": [
+        "symfony/framework-bundle"
+      ],
+      "native_patterns": [
+        "mediator"
+      ],
+      "domain_forbidden": [
+        "Symfony\\Component\\HttpFoundation",
+        "Symfony\\Bundle",
+        "Doctrine\\ORM\\Mapping"
+      ],
+      "layout": "src/<Context>/{Domain,Application,Infrastructure,UI}; Doctrine mappings in XML/PHP under Infrastructure so domain entities stay free of attributes.",
+      "notes": "Symfony Messenger is a command/query/event bus (mediator) and, with the Doctrine transport inside the same transaction, works as an outbox. Use the doctrine_transaction middleware. Keep Doctrine attribute mapping out of the domain if you want a pure domain.",
+      "libraries": {
+        "mediator": "symfony/messenger (command/query/event buses)",
+        "transactional-outbox": "Messenger Doctrine transport + doctrine_transaction middleware",
+        "idempotent-consumer": "Messenger middleware with a processed_messages table",
+        "oauth2-oidc": "Symfony Security OIDC token handler / knpuniversity/oauth2-client-bundle",
+        "circuit-breaker": "ackintosh/ganesha; retry via Messenger retry_strategy",
+        "health-check": "liip/monitor-bundle",
+        "distributed-tracing": "open-telemetry/opentelemetry-auto-symfony",
+        "rate-limiter": "symfony/rate-limiter",
+        "feature-flags": "OpenFeature PHP SDK",
+        "expand-contract": "doctrine/migrations",
+        "architecture-tests": "Deptrac or PHPat"
+      }
+    }
+  ]
+}

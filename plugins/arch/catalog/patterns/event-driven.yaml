@@ -1,0 +1,23 @@
+id: event-driven
+name: Event-Driven Architecture
+category: style
+summary: Components react to published events instead of calling each other synchronously.
+use_when: Loose coupling, async workflows, many consumers of the same facts.
+avoid_when: Simple request/response flows that need immediate consistency.
+requires:
+- publish-subscribe
+- idempotent-consumer
+complements:
+- transactional-outbox
+- saga
+- cqrs
+- dead-letter-channel
+conflicts:
+- distributed-transaction
+applies_to_styles:
+- any
+owner_agent: integration-engineer
+verification:
+- Every consumer is idempotent
+- Every event has a schema and version
+reference: references/styles.md

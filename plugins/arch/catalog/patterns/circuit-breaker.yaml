@@ -1,0 +1,17 @@
+id: circuit-breaker
+name: Circuit Breaker
+category: resilience
+summary: Stops calling a failing dependency for a while and fails fast.
+use_when: Calls to remote dependencies that can fail or slow down.
+avoid_when: In-process calls.
+requires:
+- timeout
+complements:
+- fallback
+- bulkhead
+applies_to_styles:
+- any
+owner_agent: sre
+detect:
+- (?i)circuit.?breaker|resilience4j|polly|opossum|pybreaker
+reference: references/resilience.md

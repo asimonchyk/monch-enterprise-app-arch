@@ -1,0 +1,12 @@
+id: database-per-service
+name: Database per Service
+category: data
+summary: Each service owns its schema; others access the data only through its API or events.
+use_when: Microservices.
+avoid_when: Modular monolith (use schema-per-module instead).
+conflicts:
+- shared-database
+applies_to_styles:
+- any
+owner_agent: integration-engineer
+reference: references/data-consistency.md

@@ -1,0 +1,10 @@
+id: cache-aside
+name: Cache-Aside
+category: data
+summary: The application reads from cache, falls back to the store and populates the cache.
+use_when: Read-heavy, tolerant of slightly stale data.
+avoid_when: Strong consistency requirements.
+applies_to_styles:
+- any
+owner_agent: sre
+reference: references/data-consistency.md

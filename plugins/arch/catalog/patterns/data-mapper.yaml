@@ -1,0 +1,14 @@
+id: data-mapper
+name: Data Mapper
+category: application
+summary: Moves data between objects and the database while keeping them independent.
+use_when: Persistence-ignorant domain models.
+avoid_when: Simple CRUD.
+complements:
+- repository
+conflicts:
+- active-record
+applies_to_styles:
+- any
+owner_agent: solution-architect
+reference: references/application.md

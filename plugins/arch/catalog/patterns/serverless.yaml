@@ -1,0 +1,14 @@
+id: serverless
+name: Serverless
+category: style
+summary: Functions triggered by events or HTTP, scaled and billed per invocation.
+use_when: Spiky or event-triggered workloads, glue code, low ops capacity.
+avoid_when: Long-running, latency-critical or chatty workloads.
+complements:
+- event-driven
+- claim-check
+- idempotent-consumer
+applies_to_styles:
+- any
+owner_agent: sre
+reference: references/styles.md

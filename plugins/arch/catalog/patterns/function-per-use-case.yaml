@@ -1,0 +1,17 @@
+id: function-per-use-case
+name: Function per Use Case
+category: application
+summary: Each serverless function implements one use case or event handler; shared domain code lives in a library
+  or layer, not in other functions.
+use_when: Serverless style.
+avoid_when: Chatty functions calling each other synchronously.
+requires:
+- serverless
+complements:
+- hexagonal
+- workflow-orchestration
+- least-privilege-iam
+applies_to_styles:
+- any
+owner_agent: solution-architect
+reference: references/cloud-native.md

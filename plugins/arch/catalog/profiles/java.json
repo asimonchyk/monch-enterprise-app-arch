@@ -1,0 +1,15 @@
+{
+  "id": "java",
+  "name": "Java / Kotlin",
+  "extensions": [".java", ".kt"],
+  "manifests": ["pom.xml", "build.gradle", "build.gradle.kts"],
+  "import_style": "dotted",
+  "domain_forbidden": ["org.springframework", "jakarta.persistence", "javax.persistence", "org.hibernate", "jakarta.ws", "io.micronaut", "io.quarkus", "org.apache.kafka", "com.fasterxml.jackson"],
+  "arch_test": {"tool": "ArchUnit", "detect": "archunit|konsist|spring-modulith", "config_file": "src/test/java/**/ArchitectureTest.java", "run": "./mvnw test or ./gradlew test"},
+  "test_infra": "JUnit 5 + Testcontainers",
+  "layout": "src/main/java/<base>/<context>/{domain,application,adapters}",
+  "recipes": "references/recipes/java.md",
+  "frameworks": [
+    {"id": "spring", "name": "Spring Boot", "detect": ["spring-boot"], "native_patterns": [], "domain_forbidden": ["org.springframework"], "layout": "One top-level package per context; Spring Modulith can verify module boundaries.", "notes": "Spring Modulith offers module verification and an event publication registry (outbox).", "libraries": {"transactional-outbox": "Spring Modulith event publication registry or custom outbox", "circuit-breaker": "Resilience4j", "architecture-tests": "ArchUnit or Spring Modulith", "distributed-tracing": "Micrometer Tracing + OpenTelemetry"}}
+  ]
+}

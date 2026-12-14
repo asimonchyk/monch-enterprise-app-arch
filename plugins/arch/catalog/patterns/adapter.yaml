@@ -1,0 +1,10 @@
+id: adapter
+name: Adapter
+category: building-block
+summary: Wraps an external API to match the interface (port) you need.
+use_when: Implementing ports in hexagonal architecture.
+avoid_when: Calling code you own.
+applies_to_styles:
+- any
+owner_agent: domain-modeler
+reference: references/building-blocks.md

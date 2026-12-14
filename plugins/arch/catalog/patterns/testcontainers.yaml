@@ -1,0 +1,12 @@
+id: testcontainers
+name: Integration Tests with Real Infrastructure
+category: testing
+summary: Tests run against real databases and brokers in containers.
+use_when: Persistence, messaging and outbox code.
+avoid_when: Pure domain logic (unit tests).
+applies_to_styles:
+- any
+owner_agent: test-engineer
+detect:
+- (?i)testcontainers
+reference: references/testing.md

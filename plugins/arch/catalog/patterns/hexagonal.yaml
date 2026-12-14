@@ -1,0 +1,21 @@
+id: hexagonal
+name: Hexagonal (Ports and Adapters)
+category: style
+summary: Domain and use cases in the centre; ports define what the core needs; adapters implement them for HTTP,
+  DB, messaging.
+use_when: Business logic must outlive frameworks, or several inbound/outbound channels exist.
+avoid_when: Throwaway prototypes and trivial CRUD.
+complements:
+- domain-model
+- repository
+- architecture-tests
+- anti-corruption-layer
+conflicts:
+- active-record
+applies_to_styles:
+- any
+owner_agent: solution-architect
+verification:
+- Domain package has no framework or infrastructure imports
+- Every outbound dependency goes through a port interface
+reference: references/styles.md

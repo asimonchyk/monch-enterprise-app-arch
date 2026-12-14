@@ -1,0 +1,12 @@
+id: sidecar
+name: Sidecar / Service Mesh
+category: api
+summary: Cross-cutting networking (mTLS, retries, telemetry) runs beside each service.
+use_when: Many services in Kubernetes with uniform policies.
+avoid_when: Few services; adds operational complexity.
+requires:
+- microservices
+applies_to_styles:
+- any
+owner_agent: sre
+reference: references/api-edge.md

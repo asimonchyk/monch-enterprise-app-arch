@@ -1,0 +1,12 @@
+id: entity
+name: Entity
+category: ddd
+summary: An object with identity that persists over time.
+use_when: Objects tracked by identity.
+avoid_when: Values compared by content.
+complements:
+- value-object
+applies_to_styles:
+- any
+owner_agent: domain-modeler
+reference: references/ddd.md

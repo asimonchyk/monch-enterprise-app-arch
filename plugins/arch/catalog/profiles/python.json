@@ -1,0 +1,124 @@
+{
+  "id": "python",
+  "name": "Python",
+  "extensions": [
+    ".py"
+  ],
+  "manifests": [
+    "pyproject.toml",
+    "requirements.txt",
+    "requirements/*.txt",
+    "setup.py",
+    "setup.cfg",
+    "Pipfile",
+    "poetry.lock",
+    "uv.lock"
+  ],
+  "import_style": "dotted",
+  "domain_forbidden": [
+    "aiohttp",
+    "aiokafka",
+    "alembic",
+    "asyncpg",
+    "boto3",
+    "botocore",
+    "celery",
+    "confluent_kafka",
+    "django",
+    "fastapi",
+    "flask",
+    "google.api_core",
+    "google.cloud",
+    "httpx",
+    "kafka",
+    "motor",
+    "pika",
+    "psycopg",
+    "psycopg2",
+    "pymongo",
+    "redis",
+    "requests",
+    "sqlalchemy",
+    "sqlmodel",
+    "starlette"
+  ],
+  "arch_test": {
+    "tool": "import-linter",
+    "detect": "import-linter|importlinter",
+    "config_file": ".importlinter",
+    "run": "lint-imports"
+  },
+  "test_infra": "pytest + testcontainers-python",
+  "layout": "src/<package>/<context>/{domain,application,adapters}/ ; adapters/{api,persistence,messaging}",
+  "recipes": "references/recipes/python.md",
+  "frameworks": [
+    {
+      "id": "django",
+      "name": "Django",
+      "detect": [
+        "django"
+      ],
+      "native_patterns": [
+        "active-record"
+      ],
+      "domain_forbidden": [
+        "django"
+      ],
+      "layout": "One Django app per bounded context (ordering/, billing/). Inside each: domain/ (plain Python), application/ (use cases), and the Django parts (models.py, views.py, admin.py) treated as adapters.",
+      "notes": "Django ORM models are Active Record. For contexts with real business rules keep models in adapters and map them to plain domain objects; for CRUD contexts using models directly is fine (record it in an ADR). Use transaction.on_commit only for non-critical side effects; use an outbox table for events. Signals are in-process observers, not integration events.",
+      "libraries": {
+        "transactional-outbox": "outbox table + django-q/celery relay, or django-outbox-pattern",
+        "oauth2-oidc": "mozilla-django-oidc or django-allauth",
+        "health-check": "django-health-check",
+        "structured-logging": "structlog + django-structlog",
+        "distributed-tracing": "opentelemetry-instrumentation-django",
+        "feature-flags": "django-waffle or OpenFeature",
+        "multi-tenancy": "django-tenants (schema per tenant) or tenant_id + Postgres RLS"
+      }
+    },
+    {
+      "id": "fastapi",
+      "name": "FastAPI",
+      "detect": [
+        "fastapi"
+      ],
+      "native_patterns": [],
+      "domain_forbidden": [
+        "fastapi",
+        "pydantic_settings"
+      ],
+      "layout": "src/<package>/<context>/{domain,application,adapters/api,adapters/persistence}; routers live in adapters/api and call application use cases through FastAPI dependencies.",
+      "notes": "Keep Pydantic request/response models in adapters/api as DTOs; domain uses dataclasses or attrs. SQLAlchemy session = Unit of Work; repositories wrap it. Use dependency injection (Depends) only at the edge.",
+      "libraries": {
+        "transactional-outbox": "SQLAlchemy outbox table + relay worker (arq/celery/asyncio task)",
+        "idempotent-consumer": "processed_messages table with unique message_id",
+        "oauth2-oidc": "fastapi.security + authlib or python-jose",
+        "circuit-breaker": "pybreaker or aiobreaker; tenacity for retry",
+        "health-check": "/health/live and /health/ready routes",
+        "distributed-tracing": "opentelemetry-instrumentation-fastapi",
+        "structured-logging": "structlog",
+        "expand-contract": "alembic"
+      }
+    },
+    {
+      "id": "flask",
+      "name": "Flask",
+      "detect": [
+        "flask"
+      ],
+      "native_patterns": [],
+      "domain_forbidden": [
+        "flask"
+      ],
+      "layout": "src/<package>/<context>/{domain,application,adapters}; one Blueprint per context in adapters/http.",
+      "notes": "Use an application factory; register blueprints per context. Treat Flask-SQLAlchemy models as persistence adapters for rich contexts.",
+      "libraries": {
+        "transactional-outbox": "SQLAlchemy outbox table + relay",
+        "oauth2-oidc": "authlib",
+        "circuit-breaker": "pybreaker + tenacity",
+        "distributed-tracing": "opentelemetry-instrumentation-flask",
+        "expand-contract": "alembic (Flask-Migrate)"
+      }
+    }
+  ]
+}

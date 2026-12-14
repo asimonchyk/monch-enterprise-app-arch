@@ -1,0 +1,16 @@
+id: service-layer
+name: Service Layer
+category: application
+summary: Defines the application's boundary as a set of operations that coordinate domain objects and transactions.
+use_when: Several entry points (HTTP, jobs, messages) share the same operations.
+avoid_when: Never put business rules here; keep it thin.
+complements:
+- unit-of-work
+- dto
+- domain-model
+applies_to_styles:
+- any
+owner_agent: solution-architect
+verification:
+- Services orchestrate; rules live in the domain
+reference: references/application.md

@@ -1,0 +1,17 @@
+id: retry
+name: Retry with Backoff and Jitter
+category: resilience
+summary: Retries transient failures with exponential backoff, jitter and a cap.
+use_when: Transient network and 5xx failures.
+avoid_when: Non-idempotent operations without an idempotency key.
+requires:
+- timeout
+complements:
+- idempotency-key
+- circuit-breaker
+applies_to_styles:
+- any
+owner_agent: sre
+detect:
+- (?i)\bretry\b|backoff
+reference: references/resilience.md

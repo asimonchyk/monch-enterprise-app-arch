@@ -1,0 +1,43 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # ubuntu-latest (26.04) has no Python 3.9 build; 24.04 still does.
+          - { python: "3.9", os: ubuntu-24.04 }
+          - { python: "3.11", os: ubuntu-latest }
+          - { python: "3.13", os: ubuntu-latest }
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install pyyaml pytest
+      - name: Catalog is valid and generated files are up to date
+        run: python tools/build_catalog.py --check
+      - name: Engine tests
+        run: |
+          git config --global user.email ci@example.com
+          git config --global user.name ci
+          python -m pytest tests -q
+
+  validate-plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - run: npm install -g @anthropic-ai/claude-code
+      - run: claude plugin validate ./plugins/arch
+      - run: claude plugin validate .

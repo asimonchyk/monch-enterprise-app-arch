@@ -1,0 +1,10 @@
+id: claim-check
+name: Claim Check
+category: integration
+summary: Stores a large payload externally and sends only a reference.
+use_when: Payloads over broker limits (files, documents).
+avoid_when: Small messages.
+applies_to_styles:
+- any
+owner_agent: integration-engineer
+reference: references/integration.md

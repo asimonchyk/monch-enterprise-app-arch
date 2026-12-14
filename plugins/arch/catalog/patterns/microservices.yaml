@@ -1,0 +1,28 @@
+id: microservices
+name: Microservices
+category: style
+summary: Independently deployable services, each owning one bounded context and its data.
+use_when: Several teams need independent deploys, or contexts have very different scaling needs.
+avoid_when: Fewer than ~4 teams, unclear boundaries, or no platform/ops maturity.
+requires:
+- database-per-service
+- distributed-tracing
+- correlation-id
+- api-gateway
+- health-check
+complements:
+- transactional-outbox
+- idempotent-consumer
+- saga
+- circuit-breaker
+- contract-testing
+conflicts:
+- shared-database
+- layered
+applies_to_styles:
+- any
+owner_agent: solution-architect
+verification:
+- No two services share a database schema
+- Every service exposes health endpoints and traces
+reference: references/styles.md

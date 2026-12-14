@@ -1,0 +1,15 @@
+id: storage-first-api
+name: Storage-First API
+category: api
+summary: The API gateway writes requests straight to a queue, bus or table; functions process them asynchronously.
+use_when: High-volume ingestion where the client does not need the result immediately.
+avoid_when: Requests that need a synchronous business answer.
+requires:
+- async-request-reply
+complements:
+- queue-load-leveling
+- idempotent-consumer
+applies_to_styles:
+- any
+owner_agent: api-designer
+reference: references/cloud-native.md

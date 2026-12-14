@@ -1,0 +1,16 @@
+id: repository
+name: Repository
+category: application
+summary: A collection-like interface for loading and saving aggregates, hiding persistence.
+use_when: Domain model with aggregates.
+avoid_when: Reporting queries; use read models instead.
+complements:
+- unit-of-work
+- data-mapper
+- specification
+applies_to_styles:
+- any
+owner_agent: domain-modeler
+detect:
+- Repository\b
+reference: references/application.md

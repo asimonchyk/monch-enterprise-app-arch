@@ -1,0 +1,12 @@
+id: optimistic-locking
+name: Optimistic Offline Lock
+category: application
+summary: Detects concurrent updates with a version column and rejects stale writes.
+use_when: Concurrent edits are possible but rare.
+avoid_when: Heavy contention on the same rows.
+complements:
+- aggregate
+applies_to_styles:
+- any
+owner_agent: solution-architect
+reference: references/application.md

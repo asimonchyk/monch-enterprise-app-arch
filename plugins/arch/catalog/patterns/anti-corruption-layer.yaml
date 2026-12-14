@@ -1,0 +1,13 @@
+id: anti-corruption-layer
+name: Anti-Corruption Layer
+category: ddd
+summary: A translation layer that keeps another model (legacy or external) from leaking into yours.
+use_when: Integrating a legacy system, a third-party API, or a context with a different model.
+avoid_when: Both sides share one model on purpose (shared kernel).
+complements:
+- strangler-fig
+- adapter
+applies_to_styles:
+- any
+owner_agent: domain-modeler
+reference: references/ddd.md

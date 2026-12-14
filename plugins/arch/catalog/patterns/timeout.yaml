@@ -1,0 +1,15 @@
+id: timeout
+name: Timeout
+category: resilience
+summary: Every remote call has an explicit upper bound.
+use_when: Every remote call. Always.
+avoid_when: Never avoid.
+complements:
+- retry
+- circuit-breaker
+applies_to_styles:
+- any
+owner_agent: sre
+detect:
+- (?i)timeout
+reference: references/resilience.md

@@ -1,0 +1,10 @@
+id: observer
+name: Observer
+category: building-block
+summary: Objects subscribe to changes of another object.
+use_when: In-process notifications.
+avoid_when: Cross-process; use publish-subscribe.
+applies_to_styles:
+- any
+owner_agent: domain-modeler
+reference: references/building-blocks.md

@@ -1,0 +1,27 @@
+{
+  "name": "monch-arch",
+  "displayName": "Enterprise Architecture Patterns",
+  "version": "1.0.0",
+  "description": "Design and grow enterprise applications with Claude agents: proven stacks, a composable pattern catalog with dependency and conflict checks, architecture guardrails on every edit, and growth recommendations as the codebase evolves.",
+  "author": {
+    "name": "monch-enterprise-app-guide contributors"
+  },
+  "license": "MIT",
+  "keywords": ["architecture", "ddd", "hexagonal", "modular-monolith", "microservices", "cqrs", "event-sourcing", "saga", "outbox", "resilience", "multi-tenancy"],
+  "userConfig": {
+    "guardrails": {
+      "type": "string",
+      "title": "Guardrail mode",
+      "description": "What happens when an edit breaks an architecture rule: block (Claude must fix it), warn (Claude is told), off.",
+      "options": ["block", "warn", "off"],
+      "default": "block"
+    },
+    "advisor": {
+      "type": "string",
+      "title": "Growth advisor",
+      "description": "When the growth advisor surfaces new recommendations: session (at session start, at most once a day), manual (only /monch-arch:evolve).",
+      "options": ["session", "manual"],
+      "default": "session"
+    }
+  }
+}

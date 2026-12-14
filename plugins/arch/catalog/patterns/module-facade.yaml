@@ -1,0 +1,14 @@
+id: module-facade
+name: Module Facade (Published API)
+category: application
+summary: Each module exposes one public API; everything else is internal.
+use_when: Modular monoliths.
+avoid_when: Never avoid in a modular monolith.
+complements:
+- modular-monolith
+applies_to_styles:
+- any
+owner_agent: solution-architect
+verification:
+- Other modules import only the facade package
+reference: references/application.md

@@ -1,0 +1,15 @@
+{
+  "id": "dotnet",
+  "name": "C# / .NET",
+  "extensions": [".cs"],
+  "manifests": ["*.csproj", "*.sln", "Directory.Build.props"],
+  "import_style": "dotted",
+  "domain_forbidden": ["Microsoft.AspNetCore", "Microsoft.EntityFrameworkCore", "System.Net.Http", "Confluent.Kafka", "MassTransit", "Dapper"],
+  "arch_test": {"tool": "NetArchTest", "detect": "NetArchTest|ArchUnitNET", "config_file": "tests/ArchitectureTests", "run": "dotnet test"},
+  "test_infra": "xUnit + Testcontainers for .NET",
+  "layout": "src/<Context>/<Context>.Domain, .Application, .Infrastructure, .Api projects",
+  "recipes": "references/recipes/dotnet.md",
+  "frameworks": [
+    {"id": "aspnetcore", "name": "ASP.NET Core", "detect": ["Microsoft.AspNetCore", "Microsoft.NET.Sdk.Web"], "native_patterns": [], "domain_forbidden": ["Microsoft.AspNetCore"], "layout": "Project per layer per context.", "notes": "MediatR or Wolverine as mediator; MassTransit or Wolverine provide transactional outbox.", "libraries": {"mediator": "MediatR / Wolverine", "transactional-outbox": "MassTransit EF Core outbox or Wolverine", "circuit-breaker": "Polly (Microsoft.Extensions.Http.Resilience)", "architecture-tests": "NetArchTest"}}
+  ]
+}

@@ -1,0 +1,13 @@
+id: publish-subscribe
+name: Publish-Subscribe Channel
+category: integration
+summary: One message is delivered to every interested subscriber.
+use_when: Many consumers of the same event.
+avoid_when: One specific receiver; use point-to-point.
+complements:
+- idempotent-consumer
+- dead-letter-channel
+applies_to_styles:
+- any
+owner_agent: integration-engineer
+reference: references/integration.md

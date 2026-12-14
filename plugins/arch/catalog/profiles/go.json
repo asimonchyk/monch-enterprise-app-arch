@@ -1,0 +1,13 @@
+{
+  "id": "go",
+  "name": "Go",
+  "extensions": [".go"],
+  "manifests": ["go.mod"],
+  "import_style": "path",
+  "domain_forbidden": ["net/http", "database/sql", "github.com/gin-gonic", "github.com/labstack/echo", "gorm.io", "github.com/jackc/pgx", "github.com/segmentio/kafka-go"],
+  "arch_test": {"tool": "go-arch-lint", "detect": "go-arch-lint|depguard", "config_file": ".go-arch-lint.yml", "run": "go-arch-lint check"},
+  "test_infra": "go test + testcontainers-go",
+  "layout": "internal/<context>/{domain,app,adapters}",
+  "recipes": "references/recipes/go.md",
+  "frameworks": []
+}

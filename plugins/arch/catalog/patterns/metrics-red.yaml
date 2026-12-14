@@ -1,0 +1,14 @@
+id: metrics-red
+name: RED / USE Metrics
+category: observability
+summary: Rate, errors, duration per endpoint; utilisation, saturation, errors per resource.
+use_when: Every service.
+avoid_when: Never avoid.
+complements:
+- slo
+applies_to_styles:
+- any
+owner_agent: sre
+detect:
+- (?i)micrometer|prometheus|metrics
+reference: references/observability.md

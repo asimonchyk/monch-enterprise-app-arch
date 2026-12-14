@@ -1,0 +1,14 @@
+id: structured-logging
+name: Structured Logging
+category: observability
+summary: Logs are JSON with consistent fields (level, service, trace_id, tenant).
+use_when: Always.
+avoid_when: Never avoid.
+complements:
+- correlation-id
+applies_to_styles:
+- any
+owner_agent: sre
+detect:
+- (?i)logstash|structlog|pino|serilog|json.?log
+reference: references/observability.md

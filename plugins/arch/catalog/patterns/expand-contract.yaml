@@ -1,0 +1,12 @@
+id: expand-contract
+name: Expand / Contract Migrations
+category: delivery
+summary: Schema changes are split into backward-compatible steps.
+use_when: Zero-downtime deploys.
+avoid_when: Offline maintenance windows.
+applies_to_styles:
+- any
+owner_agent: sre
+detect:
+- (?i)flyway|liquibase|alembic|migrations
+reference: references/delivery.md

@@ -1,0 +1,17 @@
+id: aggregate
+name: Aggregate
+category: ddd
+summary: A cluster of entities and value objects changed as one consistency unit through its root.
+use_when: Business invariants span several objects.
+avoid_when: Pure CRUD records without invariants.
+requires:
+- entity
+- value-object
+complements:
+- repository
+- domain-events
+- optimistic-locking
+applies_to_styles:
+- any
+owner_agent: domain-modeler
+reference: references/ddd.md

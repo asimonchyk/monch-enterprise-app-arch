@@ -1,0 +1,14 @@
+id: correlation-id
+name: Correlation ID
+category: observability
+summary: A request id is propagated through calls, messages and logs.
+use_when: Any system with more than one process or async step.
+avoid_when: Never avoid.
+complements:
+- distributed-tracing
+applies_to_styles:
+- any
+owner_agent: sre
+detect:
+- (?i)correlation.?id|trace.?id|x-request-id
+reference: references/observability.md

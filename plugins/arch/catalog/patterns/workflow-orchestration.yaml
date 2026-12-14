@@ -1,0 +1,16 @@
+id: workflow-orchestration
+name: Managed Workflow Orchestration
+category: integration
+summary: A managed state machine (AWS Step Functions, GCP Workflows) coordinates steps, retries, timeouts and compensations.
+use_when: Multi-step serverless processes and orchestrated sagas.
+avoid_when: Single-step handlers.
+complements:
+- saga
+- function-per-use-case
+- dead-letter-channel
+applies_to_styles:
+- any
+owner_agent: integration-engineer
+detect:
+- (?i)stepfunctions|states:|AWS::StepFunctions|google_workflows|workflows\.googleapis|StateMachine
+reference: references/cloud-native.md

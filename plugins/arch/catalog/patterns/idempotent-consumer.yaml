@@ -1,0 +1,15 @@
+id: idempotent-consumer
+name: Idempotent Consumer / Inbox
+category: data
+summary: Consumers record processed message ids so redelivered messages have no extra effect.
+use_when: Any at-least-once delivery (all brokers, webhooks, retries).
+avoid_when: Never avoid with at-least-once delivery.
+complements:
+- transactional-outbox
+- idempotency-key
+applies_to_styles:
+- any
+owner_agent: integration-engineer
+detect:
+- (?i)\binbox\b|processed_messages|idempoten
+reference: references/data-consistency.md

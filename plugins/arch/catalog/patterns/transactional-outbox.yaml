@@ -1,0 +1,25 @@
+id: transactional-outbox
+name: Transactional Outbox
+category: data
+summary: Events are written to an outbox table in the same transaction as the state change, then relayed to the
+  broker.
+use_when: Any service that changes state and publishes events.
+avoid_when: No events are published, or the store and broker share a transaction.
+requires:
+- domain-events
+complements:
+- idempotent-consumer
+- cdc
+- saga
+conflicts:
+- distributed-transaction
+applies_to_styles:
+- any
+owner_agent: integration-engineer
+detect:
+- (?i)outbox
+verification:
+- Event row inserted in the same transaction as the aggregate
+- Relay marks rows published and retries
+- Consumers deduplicate by message id
+reference: references/data-consistency.md

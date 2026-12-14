@@ -1,0 +1,12 @@
+id: value-object
+name: Value Object
+category: ddd
+summary: An immutable object compared by value (Money, Email, DateRange) that validates itself.
+use_when: Any domain concept defined by its attributes.
+avoid_when: Never avoid; replaces primitive obsession.
+complements:
+- entity
+applies_to_styles:
+- any
+owner_agent: domain-modeler
+reference: references/ddd.md

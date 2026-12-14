@@ -1,0 +1,12 @@
+id: dead-letter-channel
+name: Dead Letter Channel
+category: integration
+summary: Messages that repeatedly fail are moved aside for inspection and replay.
+use_when: Every consumer of a broker.
+avoid_when: Never avoid.
+complements:
+- retry
+applies_to_styles:
+- any
+owner_agent: integration-engineer
+reference: references/integration.md

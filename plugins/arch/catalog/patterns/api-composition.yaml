@@ -1,0 +1,13 @@
+id: api-composition
+name: API Composition
+category: data
+summary: A composer queries several services and joins the results in memory.
+use_when: Simple cross-service queries.
+avoid_when: Large joins or high traffic; use a read model.
+complements:
+- bff
+- read-model
+applies_to_styles:
+- any
+owner_agent: api-designer
+reference: references/data-consistency.md

@@ -1,0 +1,10 @@
+id: externalized-config
+name: Externalized Configuration
+category: delivery
+summary: Configuration lives outside the build artifact, per environment.
+use_when: Always.
+avoid_when: Never avoid.
+applies_to_styles:
+- any
+owner_agent: sre
+reference: references/delivery.md

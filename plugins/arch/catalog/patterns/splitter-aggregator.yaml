@@ -1,0 +1,12 @@
+id: splitter-aggregator
+name: Splitter / Aggregator
+category: integration
+summary: Splits a composite message and later recombines the results.
+use_when: Batch or fan-out/fan-in processing.
+avoid_when: Simple single-message flows.
+complements:
+- scatter-gather
+applies_to_styles:
+- any
+owner_agent: integration-engineer
+reference: references/integration.md

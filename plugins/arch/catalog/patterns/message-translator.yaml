@@ -1,0 +1,12 @@
+id: message-translator
+name: Message Translator
+category: integration
+summary: Converts between message formats or models.
+use_when: Integrating systems with different schemas.
+avoid_when: Same schema both sides.
+complements:
+- anti-corruption-layer
+applies_to_styles:
+- any
+owner_agent: integration-engineer
+reference: references/integration.md

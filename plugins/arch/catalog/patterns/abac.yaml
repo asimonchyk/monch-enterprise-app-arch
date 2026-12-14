@@ -1,0 +1,14 @@
+id: abac
+name: Attribute-Based Access Control / Policy as Code
+category: security
+summary: Decisions use attributes of user, resource and context, often via OPA or Cedar.
+use_when: Fine-grained or tenant-specific rules.
+avoid_when: Simple role checks.
+complements:
+- rbac
+applies_to_styles:
+- any
+owner_agent: security-engineer
+detect:
+- (?i)\bopa\b|cedar|casbin|policy
+reference: references/security-tenancy.md

@@ -1,0 +1,12 @@
+id: least-privilege-iam
+name: Least-Privilege IAM per Function/Service
+category: security
+summary: Each function or service has its own identity with only the permissions it needs.
+use_when: Always in cloud deployments.
+avoid_when: Never share one broad role.
+applies_to_styles:
+- any
+owner_agent: security-engineer
+detect:
+- (?i)iamRoleStatements|AWS::IAM::Role|google_service_account|serviceAccountName|grant(Read|Write)
+reference: references/cloud-native.md

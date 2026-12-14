@@ -1,0 +1,10 @@
+id: api-versioning
+name: API Versioning
+category: api
+summary: Explicit versions and deprecation policy for public APIs and events.
+use_when: Any API with external consumers.
+avoid_when: Internal calls within one deployable.
+applies_to_styles:
+- any
+owner_agent: api-designer
+reference: references/api-edge.md

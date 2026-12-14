@@ -1,0 +1,10 @@
+id: factory
+name: Factory
+category: building-block
+summary: Encapsulates creation of complex objects or aggregates.
+use_when: Creation needs rules or several steps.
+avoid_when: Simple constructors.
+applies_to_styles:
+- any
+owner_agent: domain-modeler
+reference: references/building-blocks.md

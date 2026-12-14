@@ -1,0 +1,12 @@
+id: transaction-script
+name: Transaction Script
+category: application
+summary: Each operation is one procedure that runs the whole business transaction.
+use_when: Simple logic, few rules.
+avoid_when: Growing rule complexity; duplicated logic across scripts.
+conflicts:
+- domain-model
+applies_to_styles:
+- any
+owner_agent: solution-architect
+reference: references/application.md

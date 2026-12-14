@@ -1,0 +1,12 @@
+id: twelve-factor
+name: Twelve-Factor App
+category: delivery
+summary: Config in env, stateless processes, disposability, dev/prod parity.
+use_when: Any cloud-deployed service.
+avoid_when: Never avoid.
+complements:
+- externalized-config
+applies_to_styles:
+- any
+owner_agent: sre
+reference: references/delivery.md

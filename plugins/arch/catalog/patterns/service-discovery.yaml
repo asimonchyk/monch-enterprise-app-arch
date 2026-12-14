@@ -1,0 +1,18 @@
+id: service-discovery
+name: Service Discovery
+category: api
+summary: Services find each other through a registry or platform DNS instead of hard-coded addresses.
+use_when: Microservices on dynamic infrastructure (Kubernetes, ECS, Cloud Run).
+avoid_when: Single deployable.
+requires:
+- microservices
+complements:
+- api-gateway
+- sidecar
+- health-check
+applies_to_styles:
+- any
+owner_agent: sre
+detect:
+- (?i)consul|eureka|cloud.?map|servicediscovery|svc\.cluster\.local
+reference: references/cloud-native.md

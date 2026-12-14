@@ -1,0 +1,12 @@
+id: infrastructure-as-code
+name: Infrastructure as Code / GitOps
+category: delivery
+summary: Environments are declared in versioned code and applied automatically.
+use_when: Always for shared environments.
+avoid_when: Never avoid.
+applies_to_styles:
+- any
+owner_agent: sre
+detect:
+- (?i)terraform|pulumi|bicep|cloudformation|helm|kustomize|argocd
+reference: references/delivery.md

@@ -1,0 +1,12 @@
+id: fallback
+name: Fallback
+category: resilience
+summary: Returns a degraded but useful response when a dependency fails.
+use_when: Non-critical data (recommendations, avatars).
+avoid_when: Critical writes; fail loudly instead.
+complements:
+- circuit-breaker
+applies_to_styles:
+- any
+owner_agent: sre
+reference: references/resilience.md

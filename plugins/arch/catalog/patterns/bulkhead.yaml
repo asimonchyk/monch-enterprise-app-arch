@@ -1,0 +1,14 @@
+id: bulkhead
+name: Bulkhead
+category: resilience
+summary: Isolates resources (pools, threads) per dependency so one failure cannot exhaust all.
+use_when: Several dependencies share a pool.
+avoid_when: Single dependency.
+complements:
+- circuit-breaker
+applies_to_styles:
+- any
+owner_agent: sre
+detect:
+- (?i)bulkhead
+reference: references/resilience.md

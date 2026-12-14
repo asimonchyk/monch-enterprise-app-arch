@@ -1,0 +1,15 @@
+id: oauth2-oidc
+name: OAuth2 / OpenID Connect
+category: security
+summary: Delegated authentication with an identity provider and short-lived tokens.
+use_when: Any multi-user enterprise app.
+avoid_when: Never roll your own auth instead.
+complements:
+- rbac
+- abac
+applies_to_styles:
+- any
+owner_agent: security-engineer
+detect:
+- (?i)oauth|openid|oidc|jwt
+reference: references/security-tenancy.md

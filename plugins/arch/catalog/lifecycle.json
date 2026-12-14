@@ -1,0 +1,86 @@
+{
+  "phases": [
+    {
+      "id": "inception",
+      "name": "Inception",
+      "goal": "Understand the problem, record the drivers, cut bounded contexts and choose a stack.",
+      "command": "/monch-arch:init",
+      "items": [
+        {"id": "vision", "title": "Business goal, users and key use cases captured in ARCHITECTURE.md", "evidence": {"file": ["ARCHITECTURE.md"]}, "how": "/monch-arch:init"},
+        {"id": "drivers", "title": "Architecture drivers recorded (teams, load, tenancy, compliance, deploy independence)", "evidence": {"state_min": ["drivers", 4]}, "how": "/monch-arch:init or /monch-arch:revisit drivers"},
+        {"id": "contexts", "title": "Bounded contexts named, each with a path and an owner", "evidence": {"state_min": ["contexts", 1]}, "how": "/monch-arch:init (domain-modeler agent)"},
+        {"id": "stack", "title": "Architecture stack chosen with alternatives considered", "evidence": {"state": "stack"}, "how": "/monch-arch:init"},
+        {"id": "adrs", "title": "First ADRs written, each listing its assumptions", "evidence": {"state_min": ["decisions", 1]}, "how": "/monch-arch:adr"}
+      ]
+    },
+    {
+      "id": "foundation",
+      "name": "Foundation (walking skeleton)",
+      "goal": "A thin, deployable skeleton with every cross-cutting concern wired before features pile up.",
+      "command": "/monch-arch:next",
+      "items": [
+        {"id": "modules", "title": "A module or package exists for every bounded context", "evidence": {"context_paths": true}, "how": "/monch-arch:init scaffold step"},
+        {"id": "ci", "title": "CI builds and tests every push", "evidence": {"file": [".github/workflows/*.yml", ".github/workflows/*.yaml", ".gitlab-ci.yml", "Jenkinsfile", "azure-pipelines.yml", "bitbucket-pipelines.yml", ".circleci/config.yml"]}, "how": "Ask Claude to add a CI pipeline"},
+        {"id": "arch-tests", "title": "Architecture tests enforce layer and module rules", "evidence": {"pattern": "architecture-tests"}, "how": "/monch-arch:add architecture-tests"},
+        {"id": "auth", "title": "Authentication via OIDC and an authorization model", "evidence": {"pattern": "oauth2-oidc"}, "how": "/monch-arch:add oauth2-oidc"},
+        {"id": "logging", "title": "Structured logs with correlation ids", "evidence": {"any_pattern": ["structured-logging", "correlation-id"]}, "how": "/monch-arch:add correlation-id"},
+        {"id": "health", "title": "Health endpoints (liveness, readiness)", "evidence": {"pattern": "health-check"}, "how": "/monch-arch:add health-check"},
+        {"id": "migrations", "title": "Versioned database migrations", "evidence": {"pattern": "expand-contract"}, "how": "/monch-arch:add expand-contract"},
+        {"id": "skeleton", "title": "One end-to-end slice deployed to a shared test environment", "evidence": {"manual": true}, "how": "Deploy, then: /monch-arch:next done foundation.skeleton"}
+      ]
+    },
+    {
+      "id": "delivery",
+      "name": "Feature delivery",
+      "goal": "Ship features inside the architecture: design each feature against the contexts, keep guardrails green.",
+      "command": "/monch-arch:feature",
+      "items": [
+        {"id": "feature-design", "title": "Features are designed with /monch-arch:feature before coding", "evidence": {"state_min": ["features", 1]}, "how": "/monch-arch:feature <description>"},
+        {"id": "consistency", "title": "Messaging is reliable: outbox and idempotent consumers", "when": "broker", "evidence": {"all_patterns": ["transactional-outbox", "idempotent-consumer"]}, "how": "/monch-arch:add transactional-outbox"},
+        {"id": "integration-tests", "title": "Persistence and messaging tested against real infrastructure", "evidence": {"pattern": "testcontainers"}, "how": "/monch-arch:add testcontainers"},
+        {"id": "contracts", "title": "Contract tests between deployables", "when": "distributed", "evidence": {"pattern": "contract-testing"}, "how": "/monch-arch:add contract-testing"},
+        {"id": "review", "title": "An /monch-arch:review run with no high findings", "evidence": {"state": "last_review_clean"}, "how": "/monch-arch:review"}
+      ]
+    },
+    {
+      "id": "hardening",
+      "name": "Hardening (production readiness)",
+      "goal": "Make it safe to run: resilience, security, observability, performance against the recorded drivers.",
+      "command": "/monch-arch:ready",
+      "items": [
+        {"id": "timeouts", "title": "Timeouts and retries with backoff on remote calls", "when": "http", "evidence": {"all_patterns": ["timeout", "retry"]}, "how": "/monch-arch:add retry"},
+        {"id": "breakers", "title": "Circuit breakers around fragile dependencies", "when": "http", "evidence": {"pattern": "circuit-breaker"}, "how": "/monch-arch:add circuit-breaker"},
+        {"id": "secrets", "title": "Secrets come from a vault or KMS, none in the repo", "evidence": {"pattern": "secrets-management"}, "how": "/monch-arch:add secrets-management"},
+        {"id": "tracing", "title": "Distributed tracing across services and messages", "when": "distributed", "evidence": {"pattern": "distributed-tracing"}, "how": "/monch-arch:add distributed-tracing"},
+        {"id": "metrics", "title": "RED metrics on every endpoint and consumer", "evidence": {"pattern": "metrics-red"}, "how": "/monch-arch:add metrics-red"},
+        {"id": "threat-model", "title": "Threat model and security review done", "evidence": {"manual": true}, "how": "/monch-arch:ready (security-engineer agent)"},
+        {"id": "load-test", "title": "Load test passed at the recorded peak load driver", "evidence": {"manual": true}, "how": "/monch-arch:ready"},
+        {"id": "backup", "title": "Backup and restore rehearsed", "evidence": {"manual": true}, "how": "/monch-arch:ready"},
+        {"id": "runbooks", "title": "Runbooks for the top failure modes", "evidence": {"file": ["docs/runbooks/*.md", "runbooks/*.md"]}, "how": "/monch-arch:ready"}
+      ]
+    },
+    {
+      "id": "release",
+      "name": "Release",
+      "goal": "Go live gradually and reversibly.",
+      "command": "/monch-arch:ready",
+      "items": [
+        {"id": "gradual", "title": "Gradual rollout via canary, blue-green or feature flags", "evidence": {"any_pattern": ["canary-release", "feature-flags"]}, "how": "/monch-arch:add feature-flags"},
+        {"id": "slo", "title": "SLOs defined, with alerts on error budget burn", "evidence": {"pattern": "slo"}, "how": "/monch-arch:add slo"},
+        {"id": "rollback", "title": "Rollback rehearsed", "evidence": {"manual": true}, "how": "Rehearse, then: /monch-arch:next done release.rollback"},
+        {"id": "oncall", "title": "On-call and escalation in place", "evidence": {"manual": true}, "how": "/monch-arch:next done release.oncall"}
+      ]
+    },
+    {
+      "id": "evolution",
+      "name": "Evolution",
+      "goal": "Keep the architecture fit as load, teams and requirements change. Loops back to delivery for new features.",
+      "command": "/monch-arch:evolve",
+      "items": [
+        {"id": "advisor", "title": "Growth advisor reviewed in the last 31 days", "evidence": {"recent": ["last_evolve", 31]}, "how": "/monch-arch:evolve"},
+        {"id": "no-doubts", "title": "No open doubts about recorded decisions", "evidence": {"no_doubts": true}, "how": "/monch-arch:revisit"},
+        {"id": "review", "title": "An /monch-arch:review in the last 31 days", "evidence": {"recent": ["last_review", 31]}, "how": "/monch-arch:review"}
+      ]
+    }
+  ]
+}

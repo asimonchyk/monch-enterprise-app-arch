@@ -1,0 +1,12 @@
+id: specification
+name: Specification
+category: ddd
+summary: Encapsulates a business rule or query criterion as a composable object.
+use_when: Rules are reused, combined, or used both for validation and querying.
+avoid_when: One-off conditions.
+complements:
+- repository
+applies_to_styles:
+- any
+owner_agent: domain-modeler
+reference: references/ddd.md

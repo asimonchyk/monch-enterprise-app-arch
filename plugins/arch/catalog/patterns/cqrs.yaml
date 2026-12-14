@@ -1,0 +1,14 @@
+id: cqrs
+name: CQRS
+category: data
+summary: Separate models (and often stores) for commands and queries.
+use_when: Reads and writes differ strongly in shape or scale; complex query screens.
+avoid_when: Simple CRUD; doubles the model.
+complements:
+- read-model
+- event-sourcing
+- mediator
+applies_to_styles:
+- any
+owner_agent: integration-engineer
+reference: references/data-consistency.md

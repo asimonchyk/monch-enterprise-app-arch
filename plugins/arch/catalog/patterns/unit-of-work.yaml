@@ -1,0 +1,13 @@
+id: unit-of-work
+name: Unit of Work
+category: application
+summary: Tracks changes during a business transaction and commits them atomically.
+use_when: Several aggregates or the outbox are written in one transaction.
+avoid_when: Most ORMs already provide it (JPA, EF Core, SQLAlchemy session).
+complements:
+- repository
+- transactional-outbox
+applies_to_styles:
+- any
+owner_agent: solution-architect
+reference: references/application.md

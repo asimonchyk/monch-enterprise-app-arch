@@ -1,0 +1,14 @@
+id: distributed-transaction
+name: Distributed Transaction (2PC/XA)
+category: data
+summary: A coordinator commits across several resources atomically.
+use_when: Rarely; legacy XA environments.
+avoid_when: Microservices and event-driven systems.
+conflicts:
+- saga
+- transactional-outbox
+- event-driven
+applies_to_styles:
+- any
+owner_agent: solution-architect
+reference: references/data-consistency.md

@@ -1,0 +1,13 @@
+id: shared-database
+name: Shared Database
+category: data
+summary: Several services read and write the same schema.
+use_when: Transitional step during migration only.
+avoid_when: Microservices; it couples deploys and schemas.
+conflicts:
+- microservices
+- database-per-service
+applies_to_styles:
+- any
+owner_agent: solution-architect
+reference: references/data-consistency.md

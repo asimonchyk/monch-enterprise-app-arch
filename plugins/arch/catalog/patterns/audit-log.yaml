@@ -1,0 +1,14 @@
+id: audit-log
+name: Audit Log
+category: security
+summary: Append-only record of who did what, when, to which resource.
+use_when: Compliance, finance, admin actions.
+avoid_when: Never use application logs as the audit log.
+complements:
+- event-sourcing
+applies_to_styles:
+- any
+owner_agent: security-engineer
+detect:
+- (?i)audit
+reference: references/security-tenancy.md

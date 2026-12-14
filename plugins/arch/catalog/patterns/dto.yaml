@@ -1,0 +1,10 @@
+id: dto
+name: Data Transfer Object
+category: application
+summary: Plain objects that carry data across boundaries without behaviour.
+use_when: Public APIs and module boundaries.
+avoid_when: Inside the domain.
+applies_to_styles:
+- any
+owner_agent: solution-architect
+reference: references/application.md

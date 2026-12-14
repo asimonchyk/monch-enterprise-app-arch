@@ -1,0 +1,15 @@
+id: active-record
+name: Active Record
+category: application
+summary: An object wraps a DB row and carries its own persistence methods.
+use_when: Simple CRUD, admin tools, read-only catalogs.
+avoid_when: Rich domain models and hexagonal/clean architectures.
+conflicts:
+- domain-model
+- hexagonal
+- clean-architecture
+- data-mapper
+applies_to_styles:
+- any
+owner_agent: solution-architect
+reference: references/application.md

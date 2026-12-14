@@ -1,0 +1,12 @@
+id: process-manager
+name: Process Manager
+category: integration
+summary: A stateful component routes a message through steps decided at runtime.
+use_when: Complex, branching multi-step workflows.
+avoid_when: Linear flows; a saga or choreography is simpler.
+complements:
+- saga
+applies_to_styles:
+- any
+owner_agent: integration-engineer
+reference: references/integration.md

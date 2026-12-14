@@ -1,0 +1,14 @@
+id: tenant-context
+name: Tenant Context Propagation
+category: security
+summary: The current tenant travels with every request, job and message and scopes every query.
+use_when: Pool or bridge multi-tenancy.
+avoid_when: Silo model with separate deployments.
+complements:
+- row-level-security
+applies_to_styles:
+- any
+owner_agent: security-engineer
+detect:
+- (?i)tenant.?context|current.?tenant
+reference: references/security-tenancy.md

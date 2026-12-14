@@ -1,0 +1,17 @@
+id: domain-model
+name: Domain Model
+category: ddd
+summary: Rich objects that combine data and behaviour and enforce business rules.
+use_when: Complex, changing business rules.
+avoid_when: Simple CRUD; prefer transaction script or active record.
+complements:
+- aggregate
+- repository
+- hexagonal
+conflicts:
+- active-record
+- transaction-script
+applies_to_styles:
+- any
+owner_agent: domain-modeler
+reference: references/ddd.md

@@ -1,0 +1,21 @@
+id: modular-monolith
+name: Modular Monolith
+category: style
+summary: One deployable split into modules along bounded contexts, each with a public API and private internals.
+use_when: 'Default for new enterprise apps: clear boundaries without distributed-system cost.'
+avoid_when: Parts need independent scaling or release cadence that one deployable cannot give.
+requires:
+- bounded-context
+complements:
+- hexagonal
+- domain-events
+- transactional-outbox
+- architecture-tests
+- module-facade
+applies_to_styles:
+- any
+owner_agent: solution-architect
+verification:
+- Modules talk only through facades or events
+- No module reads another module's tables
+reference: references/styles.md

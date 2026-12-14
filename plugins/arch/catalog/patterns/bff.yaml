@@ -1,0 +1,13 @@
+id: bff
+name: Backend for Frontend
+category: api
+summary: A dedicated backend per client type (web, mobile, partner) that shapes APIs for it.
+use_when: Clients with very different needs.
+avoid_when: One client type.
+complements:
+- api-gateway
+- api-composition
+applies_to_styles:
+- any
+owner_agent: api-designer
+reference: references/api-edge.md

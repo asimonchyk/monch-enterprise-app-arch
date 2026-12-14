@@ -1,0 +1,12 @@
+id: competing-consumers
+name: Competing Consumers
+category: integration
+summary: Several consumers read one queue to scale processing.
+use_when: Throughput needs to scale horizontally.
+avoid_when: Strict ordering per key without partitioning.
+requires:
+- idempotent-consumer
+applies_to_styles:
+- any
+owner_agent: integration-engineer
+reference: references/integration.md

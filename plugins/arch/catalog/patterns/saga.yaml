@@ -1,0 +1,25 @@
+id: saga
+name: Saga
+category: data
+summary: A long-running business transaction across services as local steps with compensating actions (orchestrated
+  or choreographed).
+use_when: A business operation spans several contexts that own their data.
+avoid_when: A single database transaction can do the job.
+requires:
+- transactional-outbox
+- idempotent-consumer
+complements:
+- process-manager
+- dead-letter-channel
+conflicts:
+- distributed-transaction
+applies_to_styles:
+- any
+owner_agent: integration-engineer
+detect:
+- \bSaga\b
+verification:
+- Every step has a compensation or is a pivot
+- Saga state is persisted
+- Timeouts are handled
+reference: references/data-consistency.md

@@ -1,0 +1,14 @@
+id: valet-key
+name: Valet Key
+category: security
+summary: Clients get time-limited, scoped tokens (pre-signed URLs) to access storage directly.
+use_when: Large uploads and downloads.
+avoid_when: Small payloads.
+complements:
+- claim-check
+applies_to_styles:
+- any
+owner_agent: security-engineer
+detect:
+- (?i)presign|sas.?token
+reference: references/security-tenancy.md

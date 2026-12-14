@@ -1,0 +1,10 @@
+id: decorator
+name: Decorator
+category: building-block
+summary: Adds behaviour (caching, logging, retry) around an object without changing it.
+use_when: Cross-cutting concerns.
+avoid_when: Core business logic.
+applies_to_styles:
+- any
+owner_agent: domain-modeler
+reference: references/building-blocks.md

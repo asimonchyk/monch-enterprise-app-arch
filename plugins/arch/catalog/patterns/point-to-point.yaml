@@ -1,0 +1,12 @@
+id: point-to-point
+name: Point-to-Point Channel
+category: integration
+summary: Each message is consumed by exactly one receiver.
+use_when: Work queues and commands.
+avoid_when: Broadcasting facts.
+complements:
+- competing-consumers
+applies_to_styles:
+- any
+owner_agent: integration-engineer
+reference: references/integration.md

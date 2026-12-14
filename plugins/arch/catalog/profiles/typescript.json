@@ -1,0 +1,130 @@
+{
+  "id": "typescript",
+  "name": "TypeScript / JavaScript",
+  "extensions": [
+    ".ts",
+    ".tsx",
+    ".mts",
+    ".cts",
+    ".js",
+    ".jsx",
+    ".mjs",
+    ".cjs"
+  ],
+  "manifests": [
+    "package.json"
+  ],
+  "import_style": "path",
+  "domain_forbidden": [
+    "@aws-sdk/",
+    "@google-cloud/",
+    "@mikro-orm/",
+    "@nestjs/",
+    "@prisma/client",
+    "amqplib",
+    "aws-lambda",
+    "axios",
+    "drizzle-orm",
+    "express",
+    "fastify",
+    "ioredis",
+    "kafkajs",
+    "koa",
+    "mongoose",
+    "mysql2",
+    "next",
+    "next/",
+    "node-fetch",
+    "pg",
+    "prisma",
+    "react",
+    "redis",
+    "sequelize",
+    "typeorm"
+  ],
+  "arch_test": {
+    "tool": "dependency-cruiser",
+    "detect": "dependency-cruiser|eslint-plugin-boundaries|ts-arch|tsarch",
+    "config_file": ".dependency-cruiser.cjs",
+    "run": "npx depcruise src"
+  },
+  "test_infra": "vitest or jest + testcontainers (node)",
+  "layout": "src/modules/<context>/{domain,application,infrastructure,api}/ with src/modules/<context>/index.ts as the public API",
+  "recipes": "references/recipes/typescript.md",
+  "frameworks": [
+    {
+      "id": "nestjs",
+      "name": "NestJS",
+      "detect": [
+        "@nestjs/core"
+      ],
+      "native_patterns": [
+        "mediator"
+      ],
+      "domain_forbidden": [
+        "@nestjs/"
+      ],
+      "layout": "One Nest module per bounded context: src/modules/<context>/{domain,application,infrastructure,api}/<context>.module.ts. Export only facades/providers meant for other modules.",
+      "notes": "Nest modules map naturally to bounded contexts; keep @Injectable and decorators out of domain classes. @nestjs/cqrs gives a command/query/event bus (mediator); its EventBus is in-process, so integration events still need an outbox.",
+      "libraries": {
+        "mediator": "@nestjs/cqrs",
+        "transactional-outbox": "outbox table in the same TypeORM/Prisma transaction + @nestjs/schedule relay",
+        "oauth2-oidc": "@nestjs/passport + passport-jwt / openid-client",
+        "health-check": "@nestjs/terminus",
+        "circuit-breaker": "opossum; retry via p-retry or cockatiel",
+        "distributed-tracing": "@opentelemetry/sdk-node + auto-instrumentations",
+        "structured-logging": "nestjs-pino",
+        "feature-flags": "OpenFeature server SDK",
+        "multi-tenancy": "nestjs-cls for tenant context + Postgres RLS",
+        "expand-contract": "TypeORM/Prisma migrations"
+      }
+    },
+    {
+      "id": "express",
+      "name": "Express / Fastify",
+      "detect": [
+        "\"express\"",
+        "\"fastify\"",
+        "\"koa\""
+      ],
+      "native_patterns": [],
+      "domain_forbidden": [
+        "express",
+        "fastify",
+        "koa"
+      ],
+      "layout": "src/modules/<context>/{domain,application,infrastructure,http}; routers in http/ call application services; composition root in src/main.ts.",
+      "notes": "No framework DI: wire dependencies in one composition root. Keep request/response types in http/.",
+      "libraries": {
+        "transactional-outbox": "outbox table + worker (BullMQ or setInterval relay)",
+        "circuit-breaker": "opossum or cockatiel",
+        "health-check": "lightship or custom /health routes",
+        "distributed-tracing": "@opentelemetry/auto-instrumentations-node",
+        "structured-logging": "pino",
+        "oauth2-oidc": "openid-client / express-openid-connect"
+      }
+    },
+    {
+      "id": "nextjs",
+      "name": "Next.js",
+      "detect": [
+        "\"next\""
+      ],
+      "native_patterns": [
+        "bff"
+      ],
+      "domain_forbidden": [
+        "next",
+        "next/",
+        "react"
+      ],
+      "layout": "app/ (routes, server actions) is the adapter layer; business code in src/modules/<context>/{domain,application,infrastructure}; route handlers and server actions call application services only.",
+      "notes": "Next.js route handlers and server actions act as a BFF. Do not put business rules in React components or server actions; keep them in modules so they can move to a separate service later.",
+      "libraries": {
+        "oauth2-oidc": "next-auth / Auth.js",
+        "feature-flags": "Vercel flags or OpenFeature",
+        "distributed-tracing": "@vercel/otel or @opentelemetry/sdk-node"
+      }
+    }
+  ]
+}
